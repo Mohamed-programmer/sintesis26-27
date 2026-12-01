@@ -328,6 +328,7 @@
   .detail>div,.done-main,.cand-card{min-width:0;}
   .card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .card-foot .deadline{margin-left:auto;}
 </style>
 </head>
 <body>
@@ -373,11 +374,6 @@
     </div>
     <div class="filters-bar">
       <select id="filter-categoria"><option value="">Todas las categorías</option></select>
-      <select id="filter-orden">
-        <option value="recientes">Más recientes</option>
-        <option value="precio-asc">Precio: menor a mayor</option>
-        <option value="precio-desc">Precio: mayor a menor</option>
-      </select>
     </div>
     <div class="grid" id="tareas-grid"></div>
     <p id="no-results" style="display:none;color:var(--text-dim);margin-top:8px;">No hay tareas que coincidan con tu búsqueda.</p>
@@ -455,10 +451,6 @@
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="precio">Presupuesto (€)</label>
-          <input id="precio" type="number" inputmode="decimal" min="0.01" max="100000" step="0.01" placeholder="Ej. 50" required>
-        </div>
-        <div class="field">
           <label for="plazo">Fecha límite</label>
           <input id="plazo" type="date">
         </div>
@@ -497,11 +489,6 @@
         </div>
       </div>
       <div class="side">
-        <span class="price" id="det-price">—</span>
-        <div>
-          <label id="det-offer-label">¿No te parece un precio justo? Haz una oferta</label>
-          <input type="number" id="det-offer" inputmode="decimal" min="0.01" max="100000" step="0.01">
-        </div>
         <div>
           <label>Mensaje para el cliente (opcional)</label>
           <input type="text" id="det-msg" maxlength="500" placeholder="Preséntate brevemente">
@@ -945,7 +932,6 @@
         '<p>' + esc(clip(t.cardDesc, 90)) + '</p>' +
         '<a class="more" data-task="' + t.id + '">Más información…</a>' +
         '<div class="card-foot">' +
-          '<span class="price">' + esc(t.price) + '</span>' +
           '<span class="deadline">Se cierra el<b>' + t.date + '</b></span>' +
         '</div>' +
         (isAdmin ? '<a class="admin-del" data-admin-del="' + t.id + '">Eliminar (admin)</a>' : '') +
@@ -966,7 +952,6 @@
         '<h3>' + esc(clip(t.title, 60)) + '</h3>' +
         '<p>' + esc(clip(t.cardDesc, 90)) + '</p>' +
         '<div class="card-foot">' +
-          '<span class="price">' + esc(t.price) + '</span>' +
           '<span class="deadline">Se cierra el<b>' + t.date + '</b></span>' +
         '</div>' +
         '<div class="mis-actions">' +
@@ -987,7 +972,6 @@
   function renderTasks(){
     var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
     var cat = document.getElementById('filter-categoria').value;
-    var order = document.getElementById('filter-orden').value;
 
     var matches = TASKS.filter(function(t){
       if(TASK_STATUS[t.id]) return false;
@@ -995,16 +979,6 @@
       var matchesCat = !cat || t.tag === cat;
       return matchesQ && matchesCat;
     });
-
-    if(order === 'precio-asc' || order === 'precio-desc'){
-      matches = matches.slice().sort(function(a, b){
-        var pa = parsePrice(a.price), pb = parsePrice(b.price);
-        if(pa === null && pb === null) return 0;
-        if(pa === null) return 1;
-        if(pb === null) return -1;
-        return order === 'precio-asc' ? pa - pb : pb - pa;
-      });
-    }
 
     var totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
     if(currentPage > totalPages) currentPage = totalPages;
@@ -1043,9 +1017,6 @@
   document.getElementById('filter-categoria').addEventListener('change', function(){
     currentPage = 1; renderTasks();
   });
-  document.getElementById('filter-orden').addEventListener('change', function(){
-    currentPage = 1; renderTasks();
-  });
   document.getElementById('search-input').addEventListener('input', function(){
     goToView('home');
     currentPage = 1;
@@ -1069,12 +1040,6 @@
       oc.style.display = 'inline-flex';
       oc.onclick = function(e){ if(e) e.preventDefault(); openUserProfile(t.owner); };
     } else { oc.style.display = 'none'; }
-    document.getElementById('det-price').textContent = t.price;
-    var pn2 = parsePrice(t.price);
-    var um2 = /€(\/.*)$/.exec(t.price);
-    detUnit = um2 ? um2[1] : '';
-    document.getElementById('det-offer').value = pn2 === null ? '' : String(pn2);
-    document.getElementById('det-offer-label').textContent = 'Haz una oferta (€' + detUnit + ')';
     document.getElementById('det-msg').value = '';
     document.getElementById('det-apply-note').style.display = 'none';
     document.getElementById('det-admin').style.display = isAdmin ? 'flex' : 'none';
@@ -1095,12 +1060,8 @@
     if(t.owner === currentUser.id) return say('Esta tarea es tuya, no puedes presentarte a ella.');
     if(TASK_STATUS[t.id]) return say('Esta tarea ya tiene un candidato aceptado.');
     if((CANDIDATES[t.id] || []).some(function(c){ return c.userId === currentUser.id; })) return say('Ya te has presentado a esta oferta.');
-    var rawOffer = document.getElementById('det-offer').value.trim();
-    var on = Number(rawOffer);
-    if(!/^\d+(\.\d{1,2})?$/.test(rawOffer) || !(on > 0) || on > 100000) return say('La oferta debe ser un número positivo (por ejemplo 50 o 12,50), sin letras ni signos.', true);
-    var price = String(Math.round(on * 100) / 100).replace('.', ',') + '€' + detUnit;
     var msg = document.getElementById('det-msg').value.trim() || 'Me interesa esta tarea, puedo empezar cuanto antes.';
-    var r = await sb.from('applications').insert({ task_id: t.id, user_id: currentUser.id, price: price, message: msg });
+    var r = await sb.from('applications').insert({ task_id: t.id, user_id: currentUser.id, message: msg });
     if(r.error) return fail(r.error);
     say('Candidatura enviada. El cliente la verá en "Ver candidatos".');
     loadAll();
@@ -1218,10 +1179,6 @@
     document.getElementById('titulo').value = t.title;
     document.getElementById('categoria').value = t.tag;
     document.getElementById('descripcion').value = t.desc.join('\n\n');
-    var pn = parsePrice(t.price);
-    document.getElementById('precio').value = pn === null ? '' : String(pn);
-    var um = /€(\/.*)$/.exec(t.price);
-    editingUnit = um ? um[1] : '';
     var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t.date);
     document.getElementById('plazo').value = m ? (m[3] + '-' + pad2(m[2]) + '-' + pad2(m[1])) : '';
     document.getElementById('crear-heading').textContent = 'Editar tarea';
@@ -1252,7 +1209,6 @@
         '<div class="cand-head">' +
           '<span class="cand-name">' + esc(c.name) + '</span>' +
           '<span class="cand-meta">' + (c.userId && getAccount(c.userId) ? ratingOf(getAccount(c.userId)) : c.rating) + '</span>' +
-          '<span class="cand-price">' + esc(c.price) + '</span>' +
         '</div>' +
         '<p>' + esc(c.message) + '</p>' +
         '<div class="cand-foot">' +
@@ -1313,7 +1269,7 @@
     var av = document.getElementById('perfil-avatar');
     if(acc){ setAvatar(av, acc); } else { av.style.backgroundImage = ''; av.textContent = initials(c.name); }
     document.getElementById('perfil-nombre').textContent = src.name;
-    document.getElementById('perfil-meta').textContent = (acc ? ratingOf(acc) : c.rating) + ' · ' + c.price + ' · ' + src.memberSince;
+    document.getElementById('perfil-meta').textContent = (acc ? ratingOf(acc) : c.rating) + ' · ' + src.memberSince;
     document.getElementById('perfil-bio').textContent = src.bio;
     document.getElementById('perfil-skills').innerHTML = (src.skills || []).map(function(sk){ return '<span class="skill-pill">' + esc(sk) + '</span>'; }).join('');
     var revs = acc ? reviewsOf(acc) : (c.reviews || []);
@@ -1373,30 +1329,19 @@
     setProfileReport(userId);
     goToView('perfil');
   }
-  document.getElementById('det-offer').addEventListener('keydown', function(e){
-    if(['-', '+', 'e', 'E'].indexOf(e.key) !== -1) e.preventDefault();
-  });
 
   function tomorrowISO(){
     var d = new Date(); d.setDate(d.getDate() + 1);
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
   }
   function refreshDateMin(){ document.getElementById('plazo').min = tomorrowISO(); }
-  document.getElementById('precio').addEventListener('keydown', function(e){
-    if(['-', '+', 'e', 'E'].indexOf(e.key) !== -1) e.preventDefault();
-  });
   document.getElementById('crear-form').addEventListener('submit', async function(e){
     e.preventDefault();
     if(!currentUser || needSb() || guardBlocked()) return;
     var msg = document.getElementById('crear-msg');
     var titulo = document.getElementById('titulo').value.trim();
     var descripcion = document.getElementById('descripcion').value.trim();
-    var rawPrice = document.getElementById('precio').value.trim();
     var plazoRaw = document.getElementById('plazo').value;
-    var n = Number(rawPrice);
-    if(!/^\d+(\.\d{1,2})?$/.test(rawPrice) || !(n > 0) || n > 100000){
-      return flash(msg, 'El presupuesto debe ser un número positivo (por ejemplo 50 o 12,50), sin letras ni signos.', true);
-    }
     if(plazoRaw && plazoRaw < tomorrowISO()){
       return flash(msg, 'La fecha límite debe ser a partir de mañana.', true);
     }
@@ -1404,7 +1349,6 @@
       title: titulo, tag: document.getElementById('categoria').value,
       card_desc: descripcion.length > 90 ? descripcion.slice(0, 90).trim() + '…' : descripcion,
       description: descripcion,
-      price: String(Math.round(n * 100) / 100).replace('.', ',') + '€' + editingUnit,
       deadline: plazoRaw || null
     };
     var r;
@@ -1423,7 +1367,7 @@
     return '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag">' + esc(t.tag) + '</span><span class="tag" style="background:rgba(47,208,232,0.2);color:var(--navy);">' + (st.completed ? 'Completada' : 'En curso') + '</span></div>' +
       '<h3>' + esc(clip(t.title, 60)) + '</h3><p>' + esc(clip(t.cardDesc, 90)) + '</p>' +
       '<p style="font-size:.82rem;">Cliente: <b>' + esc(ow ? ow.name : '—') + '</b></p>' +
-      '<div class="card-foot"><span class="price">' + esc(st.agreedPrice || t.price) + '</span><span class="deadline">Se cierra el<b>' + t.date + '</b></span></div>' +
+      '<div class="card-foot"><span class="deadline">Se cierra el<b>' + t.date + '</b></span></div>' +
       '<div class="mis-actions"><a data-chat="' + t.id + '">Abrir chat con el cliente</a><a data-ent="' + t.id + '">Entregas</a></div></div>';
   }
   function renderPendientes(){
@@ -1497,8 +1441,8 @@
     var ow = getAccount(t.owner), st = TASK_STATUS[t.id];
     var n = (CHATS[t.id] || []).length;
     var meta = esc(t.tag) + ' · ' + (closed
-      ? 'Cliente: ' + esc(ow ? ow.name : '—') + ' ↔ Realiza: ' + esc(st.assignedTo) + ' · Acordado: ' + esc(st.agreedPrice) + ' · ' + n + (n === 1 ? ' mensaje' : ' mensajes')
-      : 'Cliente: ' + esc(ow ? ow.name : '—') + ' · ' + esc(t.price) + ' · Cierra el ' + esc(t.date));
+      ? 'Cliente: ' + esc(ow ? ow.name : '—') + ' ↔ Realiza: ' + esc(st.assignedTo) + ' · ' + n + (n === 1 ? ' mensaje' : ' mensajes')
+      : 'Cliente: ' + esc(ow ? ow.name : '—') + ' · Cierra el ' + esc(t.date));
     return '<div class="done-item"><div class="done-main"><b>' + esc(t.title) + '</b><span class="cand-meta">' + meta + '</span></div>' +
       '<div class="mis-actions" style="border:none;margin:0;padding:0;">' +
       (closed ? '<a data-adm-chat="' + t.id + '">Ver chat</a>' : '') +
@@ -1653,7 +1597,7 @@
 
   function doneHTML(j){
     return '<div class="done-item"><div class="done-main"><b>' + esc(j.title) + '</b>' +
-      '<span class="cand-meta">' + (j.role ? 'Valoración de ' + esc(j.client) + ' (como ' + esc(j.role) + ')' : 'Cliente: ' + esc(j.client)) + ' · ' + esc(j.date) + (j.price ? ' · ' + esc(j.price) : '') + '</span>' +
+      '<span class="cand-meta">' + (j.role ? 'Valoración de ' + esc(j.client) + ' (como ' + esc(j.role) + ')' : 'Cliente: ' + esc(j.client)) + ' · ' + esc(j.date) + '</span>' +
       '<p>“' + esc(j.comment || 'Sin comentario') + '”</p></div>' +
       '<span class="rating-badge">' + j.rating.toFixed(1) + ' ★</span></div>';
   }
@@ -2037,10 +1981,10 @@
     { keys: ['reportar', 'reporte', 'denunci', 'acoso', 'estafa'], answer: 'Para reportar a una persona abre su perfil y pulsa «Reportar usuario». Para reportar una conversación, abre el chat y pulsa «Reportar chat». Nuestro equipo revisará el reporte y podrá avisar, bloquear temporalmente o eliminar la cuenta.' },
     { keys: ['persona', 'humano', 'soporte', 'contacto', 'telefono', 'email', 'correo', 'ayuda'], answer: 'Puedes hablar con nuestro equipo desde la página «Contacto» del menú: allí tienes el correo, el teléfono y el horario de atención.' },
     { keys: ['eliminar', 'borrar'], answer: 'Solo quien creó la tarea puede eliminarla, desde «Mis tareas» → «Eliminar». Si necesitas que la eliminemos nosotros, escríbenos desde «Contacto».' },
-    { keys: ['pago', 'pagar', 'cobrar', 'dinero', 'comision', 'factura'], answer: 'Los pagos todavía no están disponibles en esta versión: el precio de cada tarea se acuerda entre el cliente y quien la realiza. Cuando se active el pago protegido te lo contaremos aquí. Para dudas, escríbenos desde «Contacto».' },
+    { keys: ['pago', 'pagar', 'cobrar', 'dinero', 'comision', 'factura'], answer: 'Los pagos todavía no están disponibles en esta versión: las condiciones de cada tarea se acuerdan entre el cliente y quien la realiza. Cuando se active el pago protegido te lo contaremos aquí. Para dudas, escríbenos desde «Contacto».' },
     { keys: ['aceptar', 'acepto', 'ver candidatos', 'mis candidatos'], answer: 'En «Mis tareas» pulsa «Ver candidatos» y después «Aceptar candidato». Al aceptar se abre un chat con esa persona y la tarea deja de ser pública.' },
-    { keys: ['presento', 'presentar', 'candidat', 'aplicar', 'postular', 'oferta'], answer: 'Abre la tarea con «Más información», escribe tu oferta (un número positivo) y pulsa «Presentarse a la oferta». El cliente verá tu candidatura y, si te acepta, la tarea aparecerá en «Mis tareas» → «Tareas pendientes».' },
-    { keys: ['creo una tarea', 'crear una tarea', 'crear tarea', 'publicar', 'publico', 'nueva tarea'], answer: 'Inicia sesión y pulsa «Crear tarea». Rellena el título, la categoría, la descripción y el presupuesto (un número positivo). La fecha límite es opcional y debe ser a partir de mañana.' },
+    { keys: ['presento', 'presentar', 'candidat', 'aplicar', 'postular', 'oferta'], answer: 'Abre la tarea con «Más información», pulsa «Presentarse a la oferta». El cliente verá tu candidatura y, si te acepta, la tarea aparecerá en «Mis tareas» → «Tareas pendientes».' },
+    { keys: ['creo una tarea', 'crear una tarea', 'crear tarea', 'publicar', 'publico', 'nueva tarea'], answer: 'Inicia sesión y pulsa «Crear tarea». Rellena el título, la categoría, la descripción y (sin presupuesto). La fecha límite es opcional y debe ser a partir de mañana.' },
     { keys: ['chat', 'mensaje', 'conversar'], answer: 'El chat se abre cuando un cliente acepta a un candidato. Tú lo encuentras en «Mis tareas» → «Tareas pendientes» (si realizas la tarea) o con el botón «Abrir chat» (si eres el cliente).' },
     { keys: ['buscar', 'filtrar', 'categoria', 'ordenar'], answer: 'En «Busca tareas» puedes usar el buscador de arriba, filtrar por categoría y ordenar por precio o por fecha.' }
   ];
@@ -2527,10 +2471,10 @@
         memberSince: 'En TaskFlow desde ' + new Date(p.created_at).getFullYear(), completed: [] };
     });
     jobs.forEach(function(j){
-      if(PROFILES[j.user_id]) PROFILES[j.user_id].completed.push({ title: j.title, client: j.client_name, rating: Number(j.rating), comment: j.comment, date: fmtDate(j.done_on), price: j.price });
+      if(PROFILES[j.user_id]) PROFILES[j.user_id].completed.push({ title: j.title, client: j.client_name, rating: Number(j.rating), comment: j.comment, date: fmtDate(j.done_on) });
     });
     REVIEWS.forEach(function(v){
-      if(PROFILES[v.target]) PROFILES[v.target].completed.push({ title: v.task_title || 'Tarea', client: v.author_name || 'Cuenta eliminada', rating: Number(v.rating), comment: v.comment || '', date: fmtDate(v.created_at), price: v.price || '', role: v.target_role });
+      if(PROFILES[v.target]) PROFILES[v.target].completed.push({ title: v.task_title || 'Tarea', client: v.author_name || 'Cuenta eliminada', rating: Number(v.rating), comment: v.comment || '', date: fmtDate(v.created_at), role: v.target_role });
     });
     if(currentUser && PROFILES[currentUser.id]){
       PROFILES[currentUser.id].email = currentUser.email;
@@ -2539,17 +2483,17 @@
 
     TASKS = tasks.map(function(t){
       return { id: t.id, tag: t.tag, title: t.title, cardDesc: t.card_desc, desc: String(t.description).split(/\n\n+/),
-        price: t.price, date: t.deadline ? fmtDate(t.deadline) : 'Sin fecha límite', owner: t.owner };
+        date: t.deadline ? fmtDate(t.deadline) : 'Sin fecha límite', owner: t.owner };
     });
     CANDIDATES = {}; TASK_STATUS = {}; CHATS = {};
     apps.forEach(function(a){
       var p = PROFILES[a.user_id];
       if(!p) return;
-      (CANDIDATES[a.task_id] = CANDIDATES[a.task_id] || []).push({ userId: a.user_id, name: p.name, rating: ratingOf(p), price: a.price, message: a.message });
+      (CANDIDATES[a.task_id] = CANDIDATES[a.task_id] || []).push({ userId: a.user_id, name: p.name, rating: ratingOf(p), message: a.message });
     });
     tasks.forEach(function(t){
       var w = t.assigned_to && PROFILES[t.assigned_to];
-      if(w) TASK_STATUS[t.id] = { status: 'asignada', assignedTo: w.name, assignedUserId: t.assigned_to, agreedPrice: t.agreed_price || t.price, completed: !!t.completed_at, completedAt: t.completed_at || null };
+      if(w) TASK_STATUS[t.id] = { status: 'asignada', assignedTo: w.name, assignedUserId: t.assigned_to, completed: !!t.completed_at, completedAt: t.completed_at || null };
     });
     msgs.forEach(function(m){
       (CHATS[m.task_id] = CHATS[m.task_id] || []).push({ system: m.system, from: m.sender, text: m.body, time: fmtTime(m.created_at) });
