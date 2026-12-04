@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://gkhhyqimkhryjplpfaxm.supabase.co; connect-src 'self' https://gkhhyqimkhryjplpfaxm.supabase.co wss://gkhhyqimkhryjplpfaxm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
-<title>TaskFlow — Portal de tareas</title>
+<title>TaskFlow — Portal de tasques</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -328,7 +328,6 @@
   .detail>div,.done-main,.cand-card{min-width:0;}
   .card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-  .card-foot .deadline{margin-left:auto;}
 </style>
 </head>
 <body>
@@ -336,32 +335,32 @@
 <nav>
   <div class="wrap">
     <div class="brand"><span class="brand-mark"></span>TaskFlow</div>
-    <input class="search" id="search-input" type="text" placeholder="Buscar tareas…" autocomplete="off">
+    <input class="search" id="search-input" type="text" placeholder="Cerca tasques…" autocomplete="off">
     <div class="navlinks">
-      <a data-view="home" class="active">Busca tareas</a>
-      <a data-view="crear">Crear tarea</a>
-      <a data-view="mistareas">Mis tareas</a>
-      <a data-view="miperfil">Mi perfil</a>
-      <a data-view="admin" id="nav-admin" style="display:none;">Ver tareas globales</a>
-      <a data-view="reportes" id="nav-reportes" style="display:none;">Reportes<span class="nav-badge" id="nav-reportes-badge"></span></a>
-      <a data-view="contacto">Contacto</a>
+      <a data-view="home" class="active">Cerca tasques</a>
+      <a data-view="crear">Crear tasca</a>
+      <a data-view="mistareas">Les meves tasques</a>
+      <a data-view="miperfil">El meu perfil</a>
+      <a data-view="admin" id="nav-admin" style="display:none;">Veure tasques globals</a>
+      <a data-view="reportes" id="nav-reportes" style="display:none;">Reports<span class="nav-badge" id="nav-reportes-badge"></span></a>
+      <a data-view="contacto">Contacte</a>
     </div>
     <div id="nav-account" class="nav-account"></div>
   </div>
 </nav>
-<div id="setup-banner" style="display:none;background:#fff3cd;color:#5c4400;padding:12px 20px;font-size:.88rem;text-align:center;font-weight:500;">Falta conectar la base de datos: edita <b>SUPABASE_URL</b> y <b>SUPABASE_KEY</b> al principio del archivo (hay un script de configuración justo antes del script principal).</div>
+<div id="setup-banner" style="display:none;background:#fff3cd;color:#5c4400;padding:12px 20px;font-size:.88rem;text-align:center;font-weight:500;">Falta connectar la base de dades: edita <b>SUPABASE_URL</b> i <b>SUPABASE_KEY</b> al principi de l’arxiu (hi ha un script de configuració just abans del script principal).</div>
 
 <div id="block-banner" style="display:none;background:#fde2e2;color:#7a1f1f;padding:12px 20px;font-size:.88rem;text-align:center;line-height:1.5;"></div>
 <div id="warn-banner" style="display:none;background:#fff3cd;color:#5c4400;padding:12px 20px;font-size:.88rem;text-align:center;line-height:1.5;"></div>
 <div class="view active" id="view-home">
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Tareas puntuales entre personas</div>
-    <h1>Encarga el trabajo. Apruébalo por entregas.</h1>
-    <p>Publica lo que necesitas, recibe propuestas de gente real y aprueba cada entrega antes de darla por buena.</p>
+    <div class="eyebrow">Tasques puntuals entre persones</div>
+    <h1>Encarrega la feina. Aprova-la per lliuraments.</h1>
+    <p>Publica el que necessites, rep propostes de gent real i aprova cada lliurament abans de donar-lo per bo.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#tareas">Empieza a ver tareas</a>
-      <a class="btn btn-ghost" data-view-link="crear">Crear una tarea</a>
+      <a class="btn btn-primary" href="#tareas">Comença a veure tasques</a>
+      <a class="btn btn-ghost" data-view-link="crear">Crear una tasca</a>
     </div>
   </div>
 </header>
@@ -369,18 +368,23 @@
 <section class="section" id="tareas">
   <div class="wrap">
     <div class="section-head">
-      <h2>Tareas recientes</h2>
+      <h2>Tasques recents</h2>
       <span id="results-count" style="font-size:0.85rem;color:var(--text-dim);"></span>
     </div>
     <div class="filters-bar">
-      <select id="filter-categoria"><option value="">Todas las categorías</option></select>
+      <select id="filter-categoria"><option value="">Totes les categories</option></select>
+      <select id="filter-orden">
+        <option value="recientes">Més recents</option>
+        <option value="precio-asc">Preu: de menor a major</option>
+        <option value="precio-desc">Preu: de major a menor</option>
+      </select>
     </div>
     <div class="grid" id="tareas-grid"></div>
-    <p id="no-results" style="display:none;color:var(--text-dim);margin-top:8px;">No hay tareas que coincidan con tu búsqueda.</p>
+    <p id="no-results" style="display:none;color:var(--text-dim);margin-top:8px;">No hi ha tasques que coincideixin amb la teva cerca.</p>
     <div class="pagination" id="pagination">
       <a id="pag-prev">← Anterior</a>
       <span id="pag-info"></span>
-      <a id="pag-next">Siguiente →</a>
+      <a id="pag-next">Següent →</a>
     </div>
   </div>
 </section>
@@ -391,9 +395,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 18h.01M9 9a3 3 0 1 1 4 2.8c-.8.3-1.4 1-1.4 2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9.5"/></svg>
     </div>
     <div>
-      <h2>¿Tienes algún problema?</h2>
-      <p>Dudas con pagos, con crear una tarea o con aceptarla: nuestro equipo de soporte te responde.</p>
-      <a class="btn btn-primary" data-view-link="contacto" style="cursor:pointer;">Contacto</a>
+      <h2>Tens algun problema?</h2>
+      <p>Dubtes amb pagaments, amb crear una tasca o amb acceptar-la: el nostre equip de suport et respon.</p>
+      <a class="btn btn-primary" data-view-link="contacto" style="cursor:pointer;">Contacte</a>
     </div>
   </div>
 </section>
@@ -402,23 +406,23 @@
 <div class="view" id="view-mistareas">
 <section class="section">
   <div class="wrap page-head">
-    <h1>Mis tareas</h1>
-    <p>Las tareas que has publicado y su estado.</p>
+    <h1>Les meves tasques</h1>
+    <p>Les tasques que has publicat i el seu estat.</p>
   </div>
   <div class="wrap">
     <div class="section-head">
-      <h2>Tus tareas publicadas</h2>
+      <h2>Les teves tasques publicades</h2>
     </div>
     <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);" id="mis-tareas-grid">
       <div class="create-card">
-        <h3>¿Quieres crear una tarea?</h3>
-        <a data-view-link="crear">Haz click aquí →</a>
+        <h3>Vols crear una tasca?</h3>
+        <a data-view-link="crear">Fes clic aquí →</a>
       </div>
     </div>
-    <div class="section-head" style="margin-top:48px;"><h2>Tareas pendientes</h2></div>
-    <p style="margin:-14px 0 20px;color:var(--text-dim);font-size:.9rem;">Tareas en las que te han aceptado. Entra para hablar con el cliente.</p>
+    <div class="section-head" style="margin-top:48px;"><h2>Tasques pendents</h2></div>
+    <p style="margin:-14px 0 20px;color:var(--text-dim);font-size:.9rem;">Tasques en què t’han acceptat. Entra per parlar amb el client.</p>
     <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);" id="pendientes-grid"></div>
-    <p id="pendientes-empty" style="display:none;color:var(--text-dim);">Aún no tienes tareas pendientes. Cuando un cliente te acepte, aparecerán aquí con su chat.</p>
+    <p id="pendientes-empty" style="display:none;color:var(--text-dim);">Encara no tens tasques pendents. Quan un client t’accepti, apareixeran aquí amb el seu xat.</p>
   </div>
 </section>
 </div>
@@ -426,17 +430,17 @@
 <div class="view" id="view-crear">
 <section class="section">
   <div class="wrap page-head">
-    <h1 id="crear-heading">Crear una tarea</h1>
-    <p id="crear-sub">Describe lo que necesitas. Cuanto más claro seas, mejores propuestas recibirás.</p>
+    <h1 id="crear-heading">Crear una tasca</h1>
+    <p id="crear-sub">Descriu el que necessites. Com més clar siguis, millors propostes rebràs.</p>
   </div>
   <div class="wrap">
     <form class="form-card" id="crear-form">
       <div class="field">
-        <label for="titulo">Título de la tarea</label>
-        <input id="titulo" type="text" maxlength="80" placeholder="Ej. Necesito un logo para mi marca" required>
+        <label for="titulo">Títol de la tasca</label>
+        <input id="titulo" type="text" maxlength="80" placeholder="Ex. Necessito un logo per a la meva marca" required>
       </div>
       <div class="field">
-        <label for="categoria">Categoría</label>
+        <label for="categoria">Categoria</label>
         <select id="categoria">
           <option>Música y audio</option>
           <option>Desarrollo web</option>
@@ -446,16 +450,20 @@
         </select>
       </div>
       <div class="field">
-        <label for="descripcion">Descripción</label>
-        <textarea id="descripcion" maxlength="2000" placeholder="Cuenta qué necesitas, con qué plazo y cualquier referencia útil" required></textarea>
+        <label for="descripcion">Descripció</label>
+        <textarea id="descripcion" maxlength="2000" placeholder="Explica què necessites, amb quin termini i qualsevol referència útil" required></textarea>
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="plazo">Fecha límite</label>
+          <label for="precio">Pressupost (€)</label>
+          <input id="precio" type="number" inputmode="decimal" min="0.01" max="100000" step="0.01" placeholder="Ex. 50" required>
+        </div>
+        <div class="field">
+          <label for="plazo">Data límit</label>
           <input id="plazo" type="date">
         </div>
       </div>
-      <button class="btn btn-primary" type="submit" id="crear-submit-btn" style="align-self:flex-start;">Publicar tarea</button>
+      <button class="btn btn-primary" type="submit" id="crear-submit-btn" style="align-self:flex-start;">Publicar tasca</button>
       <p id="crear-msg" style="display:none;color:var(--blue);font-size:0.9rem;font-weight:600;"></p>
     </form>
   </div>
@@ -465,7 +473,7 @@
 <div class="view" id="view-detalle">
 <section class="section">
   <div class="wrap">
-    <a class="see-all" id="det-back" data-view-link="home" style="display:inline-block;margin-bottom:24px;">← Volver a tareas</a>
+    <a class="see-all" id="det-back" data-view-link="home" style="display:inline-block;margin-bottom:24px;">← Tornar a tasques</a>
     <div class="section-head">
       <h2 id="det-title">—</h2>
     </div>
@@ -479,21 +487,26 @@
         <div>
           <a class="owner-chip" id="det-owner" style="display:none;">
             <span class="avatar" id="det-owner-avatar"></span>
-            <span><small>Publicada por</small><b id="det-owner-name"></b><em id="det-owner-meta"></em></span>
+            <span><small>Publicada per</small><b id="det-owner-name"></b><em id="det-owner-meta"></em></span>
           </a>
         </div>
         <div id="det-admin" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:12px 14px;border:1px dashed #c23b3b;border-radius:12px;">
-          <span style="font-size:.78rem;font-weight:600;color:#c23b3b;">Administración</span>
-          <a class="btn btn-outline btn-small" id="det-admin-chat" style="cursor:pointer;display:none;">Ver chat</a>
-          <a class="btn btn-small" id="det-admin-del" style="background:#c23b3b;color:#fff;cursor:pointer;">Eliminar tarea</a>
+          <span style="font-size:.78rem;font-weight:600;color:#c23b3b;">Administració</span>
+          <a class="btn btn-outline btn-small" id="det-admin-chat" style="cursor:pointer;display:none;">Veure xat</a>
+          <a class="btn btn-small" id="det-admin-del" style="background:#c23b3b;color:#fff;cursor:pointer;">Eliminar tasca</a>
         </div>
       </div>
       <div class="side">
+        <span class="price" id="det-price">—</span>
         <div>
-          <label>Mensaje para el cliente (opcional)</label>
-          <input type="text" id="det-msg" maxlength="500" placeholder="Preséntate brevemente">
+          <label id="det-offer-label">No et sembla un preu just? Fes una oferta</label>
+          <input type="number" id="det-offer" inputmode="decimal" min="0.01" max="100000" step="0.01">
         </div>
-        <a class="btn btn-primary" id="det-apply" style="cursor:pointer;">Presentarse a la oferta</a>
+        <div>
+          <label>Missatge per al client (opcional)</label>
+          <input type="text" id="det-msg" maxlength="500" placeholder="Presenta’t breument">
+        </div>
+        <a class="btn btn-primary" id="det-apply" style="cursor:pointer;">Presentar-se a l’oferta</a>
         <p id="det-apply-note" style="display:none;margin:0;font-size:.85rem;font-weight:600;color:var(--blue);"></p>
       </div>
     </div>
@@ -504,12 +517,12 @@
 <div class="view" id="view-candidatos">
 <section class="section">
   <div class="wrap">
-    <a class="see-all" data-view-link="mistareas" style="display:inline-block;margin-bottom:24px;">← Volver a mis tareas</a>
+    <a class="see-all" data-view-link="mistareas" style="display:inline-block;margin-bottom:24px;">← Tornar a les meves tasques</a>
     <div class="section-head">
       <h2 id="cand-title">—</h2>
     </div>
     <div id="cand-list" style="display:flex;flex-direction:column;gap:14px;"></div>
-    <p id="cand-empty" style="display:none;color:var(--text-dim);">Aún no hay candidatos para esta tarea. Vuelve más tarde.</p>
+    <p id="cand-empty" style="display:none;color:var(--text-dim);">Encara no hi ha candidats per a aquesta tasca. Torna més tard.</p>
   </div>
 </section>
 </div>
@@ -517,7 +530,7 @@
 <div class="view" id="view-perfil">
 <section class="section">
   <div class="wrap" style="max-width:680px;">
-    <a class="see-all" id="perfil-back" style="display:inline-block;margin-bottom:24px;cursor:pointer;">← Volver a candidatos</a>
+    <a class="see-all" id="perfil-back" style="display:inline-block;margin-bottom:24px;cursor:pointer;">← Tornar a candidats</a>
     <div class="profile-head">
       <div class="avatar" id="perfil-avatar">—</div>
       <div>
@@ -527,13 +540,13 @@
     </div>
     <p id="perfil-bio" style="color:var(--text-dim);line-height:1.6;"></p>
     <div class="skills" id="perfil-skills"></div>
-    <div style="margin:-6px 0 18px;"><a class="btn btn-outline btn-small" id="perfil-report" style="display:none;cursor:pointer;">Reportar usuario</a></div>
+    <div style="margin:-6px 0 18px;"><a class="btn btn-outline btn-small" id="perfil-report" style="display:none;cursor:pointer;">Reportar usuari</a></div>
     <div class="section-head" style="margin-bottom:12px;">
-      <h2 style="font-size:1.1rem;">Valoraciones</h2>
+      <h2 style="font-size:1.1rem;">Valoracions</h2>
     </div>
     <div id="perfil-reviews"></div>
     <div style="margin-top:28px;" id="perfil-accept-wrap">
-      <a class="btn btn-primary" id="perfil-accept">Aceptar candidato</a>
+      <a class="btn btn-primary" id="perfil-accept">Acceptar candidat</a>
     </div>
   </div>
 </section>
@@ -543,10 +556,10 @@
 <section class="section">
   <div class="wrap page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
     <div>
-      <h1>Mi perfil</h1>
-      <p>Así te ven los demás. Edita tus datos, tu foto y tus aptitudes.</p>
+      <h1>El meu perfil</h1>
+      <p>Així et veuen els altres. Edita les teves dades, la teva foto i les teves aptituds.</p>
     </div>
-    <a class="btn btn-outline btn-small" id="mp-logout" style="cursor:pointer;">Cerrar sesión</a>
+    <a class="btn btn-outline btn-small" id="mp-logout" style="cursor:pointer;">Tancar sessió</a>
   </div>
   <div class="wrap">
     <div class="profile-grid">
@@ -554,39 +567,39 @@
         <div class="profile-head" style="margin-bottom:0;">
           <div class="avatar" id="mp-avatar" style="width:96px;height:96px;font-size:1.8rem;"></div>
           <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
-            <label class="btn btn-primary btn-small" for="mp-file" style="cursor:pointer;">Subir foto</label>
+            <label class="btn btn-primary btn-small" for="mp-file" style="cursor:pointer;">Pujar foto</label>
             <input type="file" id="mp-file" accept="image/*" style="display:none;">
-            <a id="mp-remove-photo" style="font-size:.82rem;font-weight:600;color:#c23b3b;cursor:pointer;">Quitar foto</a>
+            <a id="mp-remove-photo" style="font-size:.82rem;font-weight:600;color:#c23b3b;cursor:pointer;">Treure foto</a>
           </div>
         </div>
         <p id="mp-photo-msg" style="display:none;margin:0;font-size:.85rem;font-weight:600;"></p>
         <form id="mp-form" style="display:flex;flex-direction:column;gap:18px;">
-          <div class="field"><label for="mp-name">Nombre</label><input id="mp-name" type="text" maxlength="60" required></div>
-          <div class="field"><label for="mp-email">Correo (no editable)</label><input id="mp-email" type="email" readonly style="opacity:.7;"></div>
-          <div class="field"><label for="mp-pass">Nueva contraseña (opcional)</label><input id="mp-pass" type="password" placeholder="Déjala vacía para no cambiarla"></div>
+          <div class="field"><label for="mp-name">Nom</label><input id="mp-name" type="text" maxlength="60" required></div>
+          <div class="field"><label for="mp-email">Correu (no editable)</label><input id="mp-email" type="email" readonly style="opacity:.7;"></div>
+          <div class="field"><label for="mp-pass">Nova contrasenya (opcional)</label><input id="mp-pass" type="password" placeholder="Deixa-la buida per no canviar-la"></div>
           <div class="field">
-            <label for="mp-bio">Descripción</label>
-            <textarea id="mp-bio" maxlength="400" placeholder="Cuéntales a los clientes quién eres y en qué destacas"></textarea>
+            <label for="mp-bio">Descripció</label>
+            <textarea id="mp-bio" maxlength="400" placeholder="Explica als clients qui ets i en què destaques"></textarea>
             <span id="mp-bio-count" style="font-size:.75rem;color:var(--text-dim);text-align:right;">0/400</span>
           </div>
           <p id="mp-msg" style="display:none;margin:0;font-size:.88rem;font-weight:600;"></p>
-          <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Guardar cambios</button>
+          <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Desar els canvis</button>
         </form>
       </div>
       <div class="form-card" style="max-width:none;">
-        <h3 style="font-size:1.1rem;">Aptitudes</h3>
-        <p style="margin:-8px 0 0;color:var(--text-dim);font-size:.85rem;">Elige de la lista las aptitudes que tienes (hasta 15). Escribe para buscar o explora por categoría.</p>
+        <h3 style="font-size:1.1rem;">Aptituds</h3>
+        <p style="margin:-8px 0 0;color:var(--text-dim);font-size:.85rem;">Tria de la llista les aptituds que tens (fins a 15). Escriu per cercar o explora per categoria.</p>
         <div class="skills" id="mp-skills" style="margin:0;"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <input id="mp-skill-input" class="mini-input" type="text" placeholder="Buscar aptitud…" autocomplete="off" style="flex:1;min-width:160px;">
-          <select id="mp-skill-cat" class="mini-input"><option value="">Todas las categorías</option></select>
+          <input id="mp-skill-input" class="mini-input" type="text" placeholder="Cercar aptitud…" autocomplete="off" style="flex:1;min-width:160px;">
+          <select id="mp-skill-cat" class="mini-input"><option value="">Totes les categories</option></select>
         </div>
         <div class="skill-options" id="mp-skill-options"></div>
         <p id="mp-skill-msg" style="display:none;margin:0;font-size:.85rem;font-weight:600;"></p>
       </div>
     </div>
     <div class="section-head" style="margin-top:40px;">
-      <h2>Valoraciones recibidas</h2>
+      <h2>Valoracions rebudes</h2>
       <span id="mp-summary" style="font-size:.9rem;font-weight:600;color:var(--navy);"></span>
     </div>
     <div id="mp-done"></div>
@@ -597,13 +610,13 @@
 <div class="view" id="view-admin">
 <section class="section">
   <div class="wrap page-head">
-    <h1>Ver tareas globales</h1>
-    <p>Todas las tareas de la plataforma. Las cerradas tienen un chat entre el cliente y quien las realiza, que puedes consultar.</p>
+    <h1>Veure tasques globals</h1>
+    <p>Totes les tasques de la plataforma. Les tancades tenen un xat entre el client i qui les realitza, que pots consultar.</p>
   </div>
   <div class="wrap">
-    <div class="section-head"><h2>Tareas cerradas (con chat)</h2><span id="adm-closed-count" style="font-size:.85rem;color:var(--text-dim);"></span></div>
+    <div class="section-head"><h2>Tasques tancades (amb xat)</h2><span id="adm-closed-count" style="font-size:.85rem;color:var(--text-dim);"></span></div>
     <div id="adm-closed"></div>
-    <div class="section-head" style="margin-top:40px;"><h2>Tareas abiertas</h2><span id="adm-open-count" style="font-size:.85rem;color:var(--text-dim);"></span></div>
+    <div class="section-head" style="margin-top:40px;"><h2>Tasques obertes</h2><span id="adm-open-count" style="font-size:.85rem;color:var(--text-dim);"></span></div>
     <div id="adm-open"></div>
   </div>
 </section>
@@ -612,12 +625,12 @@
 <div class="view" id="view-contacto">
 <section class="section">
   <div class="wrap page-head">
-    <h1>Contacto</h1>
-    <p>¿Dudas con un pago, una tarea o tu cuenta? Escríbenos y te respondemos lo antes posible.</p>
+    <h1>Contacte</h1>
+    <p>Dubtes amb un pagament, una tasca o el teu compte? Escriu-nos i et responem com més aviat millor.</p>
   </div>
   <div class="wrap">
     <div class="contact-grid" id="contact-grid"></div>
-    <p style="margin-top:22px;font-size:.9rem;color:var(--text-dim);">También puedes preguntarle al asistente virtual. <a id="contact-open-bot" style="color:var(--blue);font-weight:600;cursor:pointer;">Abrir asistente</a></p>
+    <p style="margin-top:22px;font-size:.9rem;color:var(--text-dim);">També pots preguntar a l’assistent virtual. <a id="contact-open-bot" style="color:var(--blue);font-weight:600;cursor:pointer;">Obrir assistent</a></p>
   </div>
 </section>
 </div>
@@ -625,14 +638,14 @@
 <div class="view" id="view-reportes">
 <section class="section">
   <div class="wrap page-head">
-    <h1>Reportes</h1>
-    <p>Personas reportadas por otros usuarios (por su perfil o por un chat). Entra en una para ver todos sus reportes y aplicar medidas.</p>
+    <h1>Reports</h1>
+    <p>Persones reportades per altres usuaris (pel seu perfil o per un xat). Entra en una per veure tots els seus reports i aplicar mesures.</p>
   </div>
   <div class="wrap">
     <div class="filters-bar">
       <select id="rep-filter" class="mini-input">
-        <option value="pendientes">Con reportes pendientes</option>
-        <option value="todos">Todas las personas reportadas</option>
+        <option value="pendientes">Amb reports pendents</option>
+        <option value="todos">Totes les persones reportades</option>
       </select>
     </div>
     <div id="rep-list"></div>
@@ -643,28 +656,28 @@
 <div class="view" id="view-reportado">
 <section class="section">
   <div class="wrap" style="max-width:820px;">
-    <a class="see-all" data-view-link="reportes" style="display:inline-block;margin-bottom:20px;">← Volver a reportes</a>
+    <a class="see-all" data-view-link="reportes" style="display:inline-block;margin-bottom:20px;">← Tornar a reports</a>
     <div class="profile-head" style="margin-bottom:14px;">
       <div class="avatar" id="rd-avatar">—</div>
       <div><h2 id="rd-name">—</h2><div class="profile-meta" id="rd-meta"></div></div>
     </div>
     <div id="rd-status" style="margin-bottom:18px;font-size:.92rem;font-weight:600;"></div>
     <div class="form-card" id="rd-actions" style="max-width:none;margin:0 0 28px;">
-      <h3 style="font-size:1.1rem;">Medidas</h3>
-      <div class="field"><label for="rd-warn-text">Aviso para la persona (lo verá al entrar en la web)</label><textarea id="rd-warn-text" maxlength="300" placeholder="Ej. Evita pedir pagos fuera de la plataforma."></textarea></div>
-      <a class="btn btn-outline btn-small" id="rd-warn-send" style="align-self:flex-start;cursor:pointer;">Enviar aviso</a>
-      <div class="field"><label for="rd-reason">Motivo (para el bloqueo o la eliminación; queda en el historial)</label><input id="rd-reason" class="mini-input" type="text" maxlength="200"></div>
+      <h3 style="font-size:1.1rem;">Mesures</h3>
+      <div class="field"><label for="rd-warn-text">Avís per a la persona (el veurà en entrar al web)</label><textarea id="rd-warn-text" maxlength="300" placeholder="Ex. Evita demanar pagaments fora de la plataforma."></textarea></div>
+      <a class="btn btn-outline btn-small" id="rd-warn-send" style="align-self:flex-start;cursor:pointer;">Enviar avís</a>
+      <div class="field"><label for="rd-reason">Motiu (per al bloqueig o l’eliminació; queda a l’historial)</label><input id="rd-reason" class="mini-input" type="text" maxlength="200"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <select id="rd-block-hours" class="mini-input"><option value="24">1 día</option><option value="72">3 días</option><option value="168">7 días</option><option value="720">30 días</option></select>
-        <a class="btn btn-outline btn-small" id="rd-block-send" style="cursor:pointer;">Bloquear cuenta</a>
-        <a id="rd-unblock" style="font-size:.85rem;font-weight:600;color:var(--blue);cursor:pointer;display:none;">Quitar bloqueo</a>
+        <select id="rd-block-hours" class="mini-input"><option value="24">1 dia</option><option value="72">3 dies</option><option value="168">7 dies</option><option value="720">30 dies</option></select>
+        <a class="btn btn-outline btn-small" id="rd-block-send" style="cursor:pointer;">Bloquejar compte</a>
+        <a id="rd-unblock" style="font-size:.85rem;font-weight:600;color:var(--blue);cursor:pointer;display:none;">Treure bloqueig</a>
       </div>
-      <a class="btn btn-small" id="rd-delete" style="align-self:flex-start;background:#c23b3b;color:#fff;cursor:pointer;">Eliminar cuenta</a>
+      <a class="btn btn-small" id="rd-delete" style="align-self:flex-start;background:#c23b3b;color:#fff;cursor:pointer;">Eliminar compte</a>
       <p id="rd-msg" style="display:none;margin:0;font-size:.88rem;font-weight:600;"></p>
     </div>
-    <div class="section-head"><h2>Reportes recibidos</h2><a class="see-all" id="rd-resolve-all" style="cursor:pointer;">Marcar todos como resueltos</a></div>
+    <div class="section-head"><h2>Reports rebuts</h2><a class="see-all" id="rd-resolve-all" style="cursor:pointer;">Marcar-los tots com a resolts</a></div>
     <div id="rd-reports"></div>
-    <div class="section-head" style="margin-top:32px;"><h2>Historial de medidas</h2></div>
+    <div class="section-head" style="margin-top:32px;"><h2>Historial de mesures</h2></div>
     <div id="rd-sanctions"></div>
   </div>
 </section>
@@ -673,54 +686,54 @@
 <div class="view" id="view-login">
 <section class="section">
   <div class="wrap" style="max-width:520px;">
-    <h1 id="auth-heading" style="font-size:2rem;letter-spacing:-0.01em;">Iniciar sesión</h1>
+    <h1 id="auth-heading" style="font-size:2rem;letter-spacing:-0.01em;">Iniciar sessió</h1>
     <p id="login-note" style="color:var(--blue);font-weight:600;font-size:.92rem;margin:8px 0 18px;min-height:1em;"></p>
     <form class="form-card" id="login-form">
-      <div class="field"><label for="login-email">Correo</label><input id="login-email" type="email" required></div>
-      <div class="field"><label for="login-pass">Contraseña</label><input id="login-pass" type="password" required></div>
+      <div class="field"><label for="login-email">Correu</label><input id="login-email" type="email" required></div>
+      <div class="field"><label for="login-pass">Contrasenya</label><input id="login-pass" type="password" required></div>
       <p id="login-error" style="display:none;margin:0;color:#c23b3b;font-size:.88rem;font-weight:600;"></p>
-      <a id="login-resend" style="display:none;font-size:.85rem;font-weight:600;color:var(--blue);cursor:pointer;">Reenviar correo de confirmación</a>
+      <a id="login-resend" style="display:none;font-size:.85rem;font-weight:600;color:var(--blue);cursor:pointer;">Reenviar correu de confirmació</a>
       <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Entrar</button>
-      <a id="show-forgot" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">¿Has olvidado tu contraseña?</a>
-      <a id="show-register" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">¿No tienes cuenta? Crear una</a>
+      <a id="show-forgot" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">Has oblidat la contrasenya?</a>
+      <a id="show-register" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">No tens compte? Crea’n un</a>
     </form>
     <form class="form-card" id="register-form" style="display:none;">
-      <div class="field"><label for="reg-name">Nombre</label><input id="reg-name" type="text" maxlength="60" required></div>
-      <div class="field"><label for="reg-email">Correo</label><input id="reg-email" type="email" required></div>
-      <div class="field"><label for="reg-pass">Contraseña (mínimo 8 caracteres)</label><input id="reg-pass" type="password" required autocomplete="new-password"></div>
-      <div class="field"><label for="reg-pass2">Repite la contraseña</label><input id="reg-pass2" type="password" required autocomplete="new-password"></div>
+      <div class="field"><label for="reg-name">Nom</label><input id="reg-name" type="text" maxlength="60" required></div>
+      <div class="field"><label for="reg-email">Correu</label><input id="reg-email" type="email" required></div>
+      <div class="field"><label for="reg-pass">Contrasenya (mínim 8 caràcters)</label><input id="reg-pass" type="password" required autocomplete="new-password"></div>
+      <div class="field"><label for="reg-pass2">Repeteix la contrasenya</label><input id="reg-pass2" type="password" required autocomplete="new-password"></div>
       <details class="policy-details" id="reg-policy">
-        <summary>Leer la política de privacidad y moderación</summary>
+        <summary>Llegir la política de privadesa i moderació</summary>
         <div class="policy-body" id="reg-privacy-body"></div>
       </details>
       <label class="accept-row" for="reg-accept">
         <input type="checkbox" id="reg-accept" required>
-        <span>He leído y acepto la política de privacidad y moderación. Sé que TaskFlow guarda mis datos personales (correo, nombre, etc.) y que los chats están moderados y podrán ser revisados por la administración si se reportan.</span>
+        <span>He llegit i accepto la política de privadesa i moderació. Sé que TaskFlow guarda les meves dades personals (correu, nom, etc.) i que els xats estan moderats i podran ser revisats per l’administració si es reporten.</span>
       </label>
       <p id="register-error" style="display:none;margin:0;color:#c23b3b;font-size:.88rem;font-weight:600;"></p>
-      <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Crear cuenta</button>
-      <a id="show-login" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">Ya tengo cuenta</a>
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Crear compte</button>
+      <a id="show-login" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">Ja tinc compte</a>
     </form>
     <form class="form-card" id="forgot-form" style="display:none;">
-      <p style="margin:0;color:var(--text-dim);font-size:.9rem;line-height:1.5;">Escribe el correo de tu cuenta y te enviaremos un enlace para crear una contraseña nueva.</p>
-      <div class="field"><label for="forgot-email">Correo</label><input id="forgot-email" type="email" required autocomplete="email"></div>
+      <p style="margin:0;color:var(--text-dim);font-size:.9rem;line-height:1.5;">Escriu el correu del teu compte i t’enviarem un enllaç per crear una contrasenya nova.</p>
+      <div class="field"><label for="forgot-email">Correu</label><input id="forgot-email" type="email" required autocomplete="email"></div>
       <p id="forgot-msg" style="display:none;margin:0;font-size:.88rem;font-weight:600;line-height:1.5;"></p>
-      <button class="btn btn-primary" type="submit" id="forgot-btn" style="align-self:flex-start;">Enviar enlace</button>
-      <a id="forgot-back" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">Volver a iniciar sesión</a>
+      <button class="btn btn-primary" type="submit" id="forgot-btn" style="align-self:flex-start;">Enviar enllaç</button>
+      <a id="forgot-back" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">Tornar a iniciar sessió</a>
     </form>
     <form class="form-card" id="reset-form" style="display:none;">
-      <p style="margin:0;color:var(--text-dim);font-size:.9rem;line-height:1.5;">Elige una contraseña nueva para tu cuenta.</p>
-      <div class="field"><label for="reset-pass">Nueva contraseña (mínimo 8 caracteres)</label><input id="reset-pass" type="password" required autocomplete="new-password"></div>
-      <div class="field"><label for="reset-pass2">Repite la nueva contraseña</label><input id="reset-pass2" type="password" required autocomplete="new-password"></div>
+      <p style="margin:0;color:var(--text-dim);font-size:.9rem;line-height:1.5;">Tria una contrasenya nova per al teu compte.</p>
+      <div class="field"><label for="reset-pass">Nova contrasenya (mínim 8 caràcters)</label><input id="reset-pass" type="password" required autocomplete="new-password"></div>
+      <div class="field"><label for="reset-pass2">Repeteix la nova contrasenya</label><input id="reset-pass2" type="password" required autocomplete="new-password"></div>
       <p id="reset-error" style="display:none;margin:0;color:#c23b3b;font-size:.88rem;font-weight:600;"></p>
-      <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Guardar contraseña</button>
+      <button class="btn btn-primary" type="submit" style="align-self:flex-start;">Desar contrasenya</button>
     </form>
     <div class="form-card" id="auth-pending" style="display:none;">
       <p id="pending-text" style="margin:0;color:var(--text-dim);font-size:.92rem;line-height:1.55;"></p>
-      <p style="margin:0;color:var(--text-dim);font-size:.82rem;line-height:1.5;">Si no lo ves, mira en la carpeta de spam. El enlace funciona una sola vez y caduca pasado un tiempo.</p>
+      <p style="margin:0;color:var(--text-dim);font-size:.82rem;line-height:1.5;">Si no el veus, mira a la carpeta de correu brossa. L’enllaç funciona una sola vegada i caduca passat un temps.</p>
       <p id="pending-msg" style="display:none;margin:0;font-size:.88rem;font-weight:600;"></p>
-      <a class="btn btn-outline btn-small" id="pending-resend" style="align-self:flex-start;cursor:pointer;">Reenviar correo</a>
-      <a id="pending-back" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">Volver a iniciar sesión</a>
+      <a class="btn btn-outline btn-small" id="pending-resend" style="align-self:flex-start;cursor:pointer;">Reenviar correu</a>
+      <a id="pending-back" style="font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer;">Tornar a iniciar sessió</a>
     </div>
   </div>
 </section>
@@ -729,14 +742,14 @@
 <div class="view" id="view-chat">
 <section class="section">
   <div class="wrap" style="max-width:720px;">
-    <a class="see-all" id="chat-back" data-view-link="mistareas" style="display:inline-block;margin-bottom:20px;">← Volver a mis tareas</a>
+    <a class="see-all" id="chat-back" data-view-link="mistareas" style="display:inline-block;margin-bottom:20px;">← Tornar a les meves tasques</a>
     <h2 id="chat-title" style="font-size:1.5rem;">—</h2>
     <p id="chat-sub" style="color:var(--text-dim);margin:6px 0 12px;font-size:.9rem;"></p>
-    <div style="margin:0 0 14px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-outline btn-small" id="chat-entregas" style="cursor:pointer;">Entregas</a><a class="btn btn-outline btn-small" id="chat-report" style="cursor:pointer;">Reportar chat</a></div>
+    <div style="margin:0 0 14px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-outline btn-small" id="chat-entregas" style="cursor:pointer;">Lliuraments</a><a class="btn btn-outline btn-small" id="chat-report" style="cursor:pointer;">Reportar xat</a></div>
     <div class="chat-box">
       <div class="chat-msgs" id="chat-msgs"></div>
       <form class="chat-form" id="chat-form">
-        <input id="chat-input" type="text" maxlength="1000" placeholder="Escribe un mensaje…" autocomplete="off">
+        <input id="chat-input" type="text" maxlength="1000" placeholder="Escriu un missatge…" autocomplete="off">
         <button class="btn btn-primary btn-small" type="submit">Enviar</button>
       </form>
     </div>
@@ -748,52 +761,52 @@
 <div class="view" id="view-entregas">
 <section class="section">
   <div class="wrap" style="max-width:820px;">
-    <a class="see-all" id="ent-back" style="display:inline-block;margin-bottom:20px;cursor:pointer;">← Volver a mis tareas</a>
+    <a class="see-all" id="ent-back" style="display:inline-block;margin-bottom:20px;cursor:pointer;">← Tornar a les meves tasques</a>
     <h2 id="ent-title" style="font-size:1.5rem;">—</h2>
     <p id="ent-sub" style="color:var(--text-dim);margin:6px 0 10px;font-size:.9rem;"></p>
     <div id="ent-status" style="margin-bottom:22px;font-size:.92rem;font-weight:600;color:var(--navy);"></div>
-    <div class="section-head"><h2 style="font-size:1.2rem;">Entregas</h2></div>
+    <div class="section-head"><h2 style="font-size:1.2rem;">Lliuraments</h2></div>
     <div id="ent-list"></div>
     <div class="form-card" id="ent-new" style="max-width:none;margin:26px 0 0;display:none;">
-      <h3 style="font-size:1.1rem;">Nueva entrega</h3>
-      <p style="margin:-8px 0 0;color:var(--text-dim);font-size:.85rem;line-height:1.5;">Cada entrega la aprueba el cliente por separado. Si no responde en 7 días, se aprueba automáticamente.</p>
-      <div class="field"><label for="ent-name">Título (por ejemplo «Primer borrador»)</label><input id="ent-name" type="text" maxlength="80"></div>
-      <div class="field"><label for="ent-note">Nota para el cliente</label><textarea id="ent-note" maxlength="1000" placeholder="Explica qué incluye esta entrega"></textarea></div>
-      <div class="field"><label for="ent-file" id="ent-file-label">Archivo (opcional)</label><input id="ent-file" type="file"></div>
-      <label class="accept-row" for="ent-final"><input type="checkbox" id="ent-final"><span>Es la entrega final: al aprobarla, la tarea se da por completada.</span></label>
+      <h3 style="font-size:1.1rem;">Nou lliurament</h3>
+      <p style="margin:-8px 0 0;color:var(--text-dim);font-size:.85rem;line-height:1.5;">Cada lliurament l’aprova el client per separat. Si no respon en 7 dies, s’aprova automàticament.</p>
+      <div class="field"><label for="ent-name">Títol (per exemple «Primer esborrany»)</label><input id="ent-name" type="text" maxlength="80"></div>
+      <div class="field"><label for="ent-note">Nota per al client</label><textarea id="ent-note" maxlength="1000" placeholder="Explica què inclou aquest lliurament"></textarea></div>
+      <div class="field"><label for="ent-file" id="ent-file-label">Fitxer (opcional)</label><input id="ent-file" type="file"></div>
+      <label class="accept-row" for="ent-final"><input type="checkbox" id="ent-final"><span>És el lliurament final: en aprovar-lo, la tasca es dona per completada.</span></label>
       <p id="ent-msg" style="display:none;margin:0;font-size:.88rem;font-weight:600;"></p>
-      <button class="btn btn-primary" id="ent-send" type="button" style="align-self:flex-start;">Enviar entrega</button>
+      <button class="btn btn-primary" id="ent-send" type="button" style="align-self:flex-start;">Enviar lliurament</button>
     </div>
     <div id="rev-section" style="display:none;margin-top:36px;">
-      <div class="section-head"><h2 style="font-size:1.2rem;">Valoraciones de esta tarea</h2></div>
+      <div class="section-head"><h2 style="font-size:1.2rem;">Valoracions d’aquesta tasca</h2></div>
       <div id="rev-list"></div>
       <div class="form-card" id="rev-form" style="max-width:none;display:none;">
         <h3 id="rev-sub" style="font-size:1.05rem;"></h3>
-        <div class="field"><label for="rev-rating">Puntuación</label>
-          <select id="rev-rating"><option value="5">5 ★ Excelente</option><option value="4">4 ★ Muy bien</option><option value="3">3 ★ Correcto</option><option value="2">2 ★ Mejorable</option><option value="1">1 ★ Mal</option></select></div>
-        <div class="field"><label for="rev-comment">Comentario (opcional)</label><textarea id="rev-comment" maxlength="300"></textarea></div>
+        <div class="field"><label for="rev-rating">Puntuació</label>
+          <select id="rev-rating"><option value="5">5 ★ Excel·lent</option><option value="4">4 ★ Molt bé</option><option value="3">3 ★ Correcte</option><option value="2">2 ★ Millorable</option><option value="1">1 ★ Malament</option></select></div>
+        <div class="field"><label for="rev-comment">Comentari (opcional)</label><textarea id="rev-comment" maxlength="300"></textarea></div>
         <p id="rev-msg" style="display:none;margin:0;font-size:.88rem;font-weight:600;"></p>
-        <button class="btn btn-primary" id="rev-send" type="button" style="align-self:flex-start;">Enviar valoración</button>
+        <button class="btn btn-primary" id="rev-send" type="button" style="align-self:flex-start;">Enviar valoració</button>
       </div>
     </div>
   </div>
 </section>
 </div>
 
-<footer>© 2026 TaskFlow — Tareas puntuales entre personas · <a id="footer-privacy" style="text-decoration:underline;cursor:pointer;">Privacidad y moderación</a></footer>
+<footer>© 2026 TaskFlow — Tasques puntuals entre persones · <a id="footer-privacy" style="text-decoration:underline;cursor:pointer;">Privadesa i moderació</a></footer>
 
-<button id="bot-fab" class="bot-fab" type="button" aria-label="Abrir asistente virtual">
+<button id="bot-fab" class="bot-fab" type="button" aria-label="Obrir assistent virtual">
   <svg viewBox="0 0 24 24" fill="none" stroke="#06122c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
 </button>
-<div id="bot-panel" class="bot-panel" role="dialog" aria-label="Asistente virtual" style="display:none;">
+<div id="bot-panel" class="bot-panel" role="dialog" aria-label="Assistent virtual" style="display:none;">
   <div class="bot-head">
-    <div><b>Asistente TaskFlow</b><small>Versión inicial · en desarrollo</small></div>
-    <button id="bot-close" type="button" aria-label="Cerrar asistente">×</button>
+    <div><b>Assistent TaskFlow</b><small>Versió inicial · en desenvolupament</small></div>
+    <button id="bot-close" type="button" aria-label="Tancar assistent">×</button>
   </div>
   <div class="chat-msgs" id="bot-msgs"></div>
   <div class="bot-chips" id="bot-chips"></div>
   <form class="chat-form" id="bot-form">
-    <input id="bot-input" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" maxlength="300">
+    <input id="bot-input" type="text" placeholder="Escriu la teva pregunta…" autocomplete="off" maxlength="300">
     <button class="btn btn-primary btn-small" type="submit">Enviar</button>
   </form>
 </div>
@@ -802,12 +815,12 @@
   <div style="background:#fff;border-radius:16px;padding:26px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(10,27,61,0.3);max-height:90vh;overflow-y:auto;">
     <h3 id="report-title" style="margin:0 0 6px;font-size:1.15rem;">Reportar</h3>
     <p id="report-sub" style="margin:0 0 16px;color:var(--text-dim);font-size:.88rem;line-height:1.5;"></p>
-    <div class="field"><label for="report-reason">Motivo</label><select id="report-reason" class="mini-input"></select></div>
-    <div class="field" style="margin-top:12px;"><label for="report-details">Detalles (opcional)</label><textarea id="report-details" maxlength="500" placeholder="Cuéntanos qué ha pasado"></textarea></div>
+    <div class="field"><label for="report-reason">Motiu</label><select id="report-reason" class="mini-input"></select></div>
+    <div class="field" style="margin-top:12px;"><label for="report-details">Detalls (opcional)</label><textarea id="report-details" maxlength="500" placeholder="Explica’ns què ha passat"></textarea></div>
     <p id="report-msg" style="display:none;margin:12px 0 0;font-size:.85rem;font-weight:600;"></p>
     <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:18px;">
-      <a id="report-cancel" style="padding:10px 18px;border-radius:9px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer;">Cancelar</a>
-      <a id="report-send" class="btn btn-primary btn-small" style="cursor:pointer;">Enviar reporte</a>
+      <a id="report-cancel" style="padding:10px 18px;border-radius:9px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer;">Cancel·lar</a>
+      <a id="report-send" class="btn btn-primary btn-small" style="cursor:pointer;">Enviar report</a>
     </div>
   </div>
 </div>
@@ -815,8 +828,8 @@
 <div id="privacy-overlay" style="display:none;position:fixed;inset:0;background:rgba(10,27,61,0.55);z-index:58;align-items:center;justify-content:center;padding:20px;">
   <div style="background:#fff;border-radius:16px;padding:26px;max-width:560px;width:100%;box-shadow:0 20px 60px rgba(10,27,61,0.3);max-height:88vh;display:flex;flex-direction:column;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
-      <h3 style="margin:0;font-size:1.15rem;">Privacidad y moderación</h3>
-      <a id="privacy-close" style="cursor:pointer;font-size:1.6rem;line-height:1;color:var(--text-dim);" aria-label="Cerrar">×</a>
+      <h3 style="margin:0;font-size:1.15rem;">Privadesa i moderació</h3>
+      <a id="privacy-close" style="cursor:pointer;font-size:1.6rem;line-height:1;color:var(--text-dim);" aria-label="Tancar">×</a>
     </div>
     <div class="policy-body" id="privacy-modal-body" style="max-height:none;border:none;padding:0;background:none;overflow-y:auto;"></div>
   </div>
@@ -828,42 +841,42 @@
   <div style="background:#fff;border-radius:16px;padding:28px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(10,27,61,0.3);">
     <p id="confirm-message" style="margin:0 0 22px;color:var(--ink);font-size:0.98rem;line-height:1.55;"></p>
     <div style="display:flex;gap:12px;justify-content:flex-end;">
-      <a id="confirm-cancel" style="padding:10px 18px;border-radius:9px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:0.9rem;cursor:pointer;">Cancelar</a>
+      <a id="confirm-cancel" style="padding:10px 18px;border-radius:9px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:0.9rem;cursor:pointer;">Cancel·lar</a>
       <a id="confirm-ok" class="btn btn-primary btn-small" style="cursor:pointer;">Confirmar</a>
     </div>
   </div>
 </div>
 
 <template id="privacy-tpl">
-<h4>1. Quién es el responsable</h4>
-<p>El responsable del tratamiento es el titular de TaskFlow. Contacto: elmoudenanass04@gmail.com o la página «Contacto».</p>
-<h4>2. Qué datos guardamos</h4>
+<h4>1. Qui és el responsable</h4>
+<p>El responsable del tractament és el titular de TaskFlow. Contacte: elmoudenanass04@gmail.com o la pàgina «Contacte».</p>
+<h4>2. Quines dades guardem</h4>
 <ul>
-<li>Correo electrónico y contraseña (cifrada): para crear tu cuenta, iniciar sesión y recuperar la contraseña.</li>
-<li>Nombre, descripción, aptitudes y foto: forman tu perfil, visible para otros usuarios y para cualquier visitante. Tu correo no se muestra públicamente.</li>
-<li>Tareas, candidaturas, ofertas y mensajes de chat: para que el portal funcione. Las tareas abiertas las puede ver cualquier visitante, tenga o no cuenta; al aceptar a un candidato, la tarea deja de ser pública.</li>
-<li>Entregas (título, nota y archivos adjuntos): para que el portal funcione. Los archivos de una entrega rechazada se eliminan; los de una entrega aprobada se conservan para que puedas descargarlos.</li>
-<li>Valoraciones: son públicas y muestran el nombre de quien valora, la puntuación, el comentario y la categoría de la tarea.</li>
-<li>Reportes, avisos y bloqueos: para la moderación y la seguridad.</li>
-<li>Datos técnicos: la dirección IP y los datos del navegador que registran el alojamiento y Supabase al servir la web, y un identificador de sesión guardado en el almacenamiento local de tu navegador, necesario para mantener tu sesión iniciada. No usamos cookies de publicidad ni de analítica.</li>
+<li>Correu electrònic i contrasenya (xifrada): per crear el teu compte, iniciar sessió i recuperar la contrasenya.</li>
+<li>Nom, descripció, aptituds i foto: formen el teu perfil, visible per a altres usuaris i per a qualsevol visitant. El teu correu no es mostra públicament.</li>
+<li>Tasques, candidatures, ofertes i missatges de xat: perquè el portal funcioni. Les tasques obertes les pot veure qualsevol visitant, tingui o no compte; en acceptar un candidat, la tasca deixa de ser pública.</li>
+<li>Lliuraments (títol, nota i fitxers adjunts): perquè el portal funcioni. Els fitxers d’un lliurament rebutjat s’eliminen; els d’un lliurament aprovat es conserven perquè els puguis descarregar.</li>
+<li>Valoracions: són públiques i mostren el nom de qui valora, la puntuació, el comentari i la categoria de la tasca.</li>
+<li>Reports, avisos i bloquejos: per a la moderació i la seguretat.</li>
+<li>Dades tècniques: l’adreça IP i les dades del navegador que registren l’allotjament i Supabase en servir el web, i un identificador de sessió guardat a l’emmagatzematge local del teu navegador, necessari per mantenir la sessió iniciada. No fem servir galetes de publicitat ni d’analítica.</li>
 </ul>
-<h4>3. Chats y moderación</h4>
-<p>El chat es privado entre el cliente y la persona aceptada, pero está <b>moderado</b>. El equipo de administración tiene acceso técnico a los chats y a las entregas para poder moderar la plataforma; solo debe consultarlos cuando hay un reporte, una sospecha fundada de incumplimiento o una obligación legal.</p>
-<p>Según el caso podemos enviar un aviso, bloquear la cuenta temporalmente (1, 3, 7 o 30 días) o eliminarla. Una cuenta bloqueada no puede crear tareas, presentarse, escribir mensajes, hacer entregas ni editar su perfil. No compartas en el chat contraseñas, tarjetas ni documentos de identidad.</p>
+<h4>3. Xats i moderació</h4>
+<p>El xat és privat entre el client i la persona acceptada, però està <b>moderat</b>. L’equip d’administració té accés tècnic als xats i als lliuraments per poder moderar la plataforma; només els ha de consultar quan hi ha un report, una sospita fundada d’incompliment o una obligació legal.</p>
+<p>Segons el cas podem enviar un avís, bloquejar el compte temporalment (1, 3, 7 o 30 dies) o eliminar-lo. Un compte bloquejat no pot crear tasques, presentar-se, escriure missatges, fer lliuraments ni editar el seu perfil. No comparteixis al xat contrasenyes, targetes ni documents d’identitat.</p>
 <h4>4. Base legal</h4>
-<p>Ejecución del contrato (gestionar tu cuenta y el servicio), interés legítimo (moderación, prevención del fraude y seguridad) y obligación legal cuando una autoridad lo requiera.</p>
-<h4>5. Con quién compartimos los datos</h4>
-<p>No vendemos tus datos. Los tratan, por encargo nuestro, estos proveedores: Supabase (base de datos, cuentas, archivos y tiempo real), GitHub Pages (GitHub, Inc.) como alojamiento web y el proveedor que envía los correos de la cuenta. Además, mientras la web cargue las tipografías y la librería desde sus servidores, Google Fonts (Google) y jsDelivr reciben tu dirección IP al abrir la web. También podemos comunicar datos a las autoridades cuando exista obligación legal.</p>
-<p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo (por ejemplo, en EE. UU.). En ese caso se apoyan en las garantías previstas en el RGPD, como las cláusulas contractuales tipo o las decisiones de adecuación.</p>
-<h4>6. Conservación y eliminación de la cuenta</h4>
-<p>Conservamos tus datos mientras tengas la cuenta activa. Puedes pedir que la eliminemos escribiendo a elmoudenanass04@gmail.com; la tramitaremos en un plazo máximo de un mes.</p>
-<p>Al eliminarla se borran tu perfil, tus tareas con sus candidaturas, mensajes y entregas, tus candidaturas a otras tareas y las valoraciones que has recibido. Tus mensajes y entregas en tareas de otras personas se conservan sin vincularse a tu cuenta, para no alterar el historial de la otra parte. También se conservan las valoraciones que diste y los reportes y medidas de moderación que te afecten, durante el tiempo necesario para atender reclamaciones o cumplir obligaciones legales.</p>
-<h4>7. Tus derechos</h4>
-<p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a elmoudenanass04@gmail.com. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<h4>8. Menores</h4>
-<p>El servicio es para mayores de 18 años. Si detectamos la cuenta de un menor, la eliminaremos. Las tareas relacionadas con menores las publica y gestiona un adulto responsable.</p>
-<h4>9. Cambios en esta política</h4>
-<p>Si la modificamos de forma relevante, lo avisaremos en la web. Última actualización: 24/11/2026.</p>
+<p>Execució del contracte (gestionar el teu compte i el servei), interès legítim (moderació, prevenció del frau i seguretat) i obligació legal quan una autoritat ho requereixi.</p>
+<h4>5. Amb qui compartim les dades</h4>
+<p>No venem les teves dades. Les tracten, per encàrrec nostre, aquests proveïdors: Supabase (base de dades, comptes, fitxers i temps real), GitHub Pages (GitHub, Inc.) com a allotjament web i el proveïdor que envia els correus del compte. A més, mentre el web carregui les tipografies i la llibreria des dels seus servidors, Google Fonts (Google) i jsDelivr reben la teva adreça IP en obrir el web. També podem comunicar dades a les autoritats quan hi hagi obligació legal.</p>
+<p>Alguns d’aquests proveïdors poden tractar dades fora de l’Espai Econòmic Europeu (per exemple, als EUA). En aquest cas es basen en les garanties previstes en el RGPD, com les clàusules contractuals tipus o les decisions d’adequació.</p>
+<h4>6. Conservació i eliminació del compte</h4>
+<p>Conservem les teves dades mentre tinguis el compte actiu. Pots demanar que l’eliminem escrivint a elmoudenanass04@gmail.com; ho tramitarem en un termini màxim d’un mes.</p>
+<p>En eliminar-lo s’esborren el teu perfil, les teves tasques amb les seves candidatures, missatges i lliuraments, les teves candidatures a altres tasques i les valoracions que has rebut. Els teus missatges i lliuraments en tasques d’altres persones es conserven sense vincular-se al teu compte, per no alterar l’historial de l’altra part. També es conserven les valoracions que has fet i els reports i mesures de moderació que t’afectin, durant el temps necessari per atendre reclamacions o complir obligacions legals.</p>
+<h4>7. Els teus drets</h4>
+<p>Pots exercir els drets d’accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a elmoudenanass04@gmail.com. També pots reclamar davant l’Agència Espanyola de Protecció de Dades (aepd.es).</p>
+<h4>8. Menors</h4>
+<p>El servei és per a majors de 18 anys. Si detectem el compte d’un menor, l’eliminarem. Les tasques relacionades amb menors les publica i gestiona un adult responsable.</p>
+<h4>9. Canvis en aquesta política</h4>
+<p>Si la modifiquem de manera rellevant, ho avisarem al web. Darrera actualització: 24/11/2026.</p>
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -900,12 +913,18 @@
     'Edición de vídeo', 'Redes sociales', 'Idiomas', 'Tecnología'
   ];
 
+  var CAT_CA = { 'Producción musical': 'Producció musical', 'Educación': 'Educació', 'Desarrollo web': 'Desenvolupament web', 'Diseño gráfico': 'Disseny gràfic', 'Traducción': 'Traducció', 'Fotografía': 'Fotografia', 'Tareas del hogar': 'Tasques de la llar', 'Cuidado de mascotas': 'Cura de mascotes', 'Edición de vídeo': 'Edició de vídeo', 'Redes sociales': 'Xarxes socials', 'Idiomas': 'Idiomes', 'Tecnología': 'Tecnologia' };
+  function catName(c){ return CAT_CA[c] || c; }
+  var REASON_CA = { 'Intento de estafa o fraude': 'Intent d’estafa o frau', 'Acoso, insultos o amenazas': 'Assetjament, insults o amenaces', 'Contenido inapropiado': 'Contingut inapropiat', 'Suplantación de identidad': 'Suplantació d’identitat', 'Spam o publicidad': 'Spam o publicitat', 'Otro motivo': 'Un altre motiu' };
+  function reasonName(r){ return REASON_CA[r] || r; }
+  function roleName(r){ return r === 'profesional' ? 'professional' : (r === 'cliente' ? 'client' : r); }
+
   function populateCategorySelects(){
     var filterSel = document.getElementById('filter-categoria');
     CATEGORIES.forEach(function(c){
-      filterSel.insertAdjacentHTML('beforeend', '<option value="' + c + '">' + c + '</option>');
+      filterSel.insertAdjacentHTML('beforeend', '<option value="' + c + '">' + catName(c) + '</option>');
     });
-    document.getElementById('categoria').innerHTML = CATEGORIES.map(function(c){ return '<option>' + c + '</option>'; }).join('');
+    document.getElementById('categoria').innerHTML = CATEGORIES.map(function(c){ return '<option value="' + c + '">' + catName(c) + '</option>'; }).join('');
   }
 
   var PROFILES = {};
@@ -927,12 +946,13 @@
   function cardHTML(t){
     return '' +
       '<div class="card">' +
-        '<span class="tag">' + esc(t.tag) + '</span>' +
+        '<span class="tag">' + esc(catName(t.tag)) + '</span>' +
         '<h3>' + esc(clip(t.title, 60)) + '</h3>' +
         '<p>' + esc(clip(t.cardDesc, 90)) + '</p>' +
-        '<a class="more" data-task="' + t.id + '">Más información…</a>' +
+        '<a class="more" data-task="' + t.id + '">Més informació…</a>' +
         '<div class="card-foot">' +
-          '<span class="deadline">Se cierra el<b>' + t.date + '</b></span>' +
+          '<span class="price">' + esc(t.price) + '</span>' +
+          '<span class="deadline">Es tanca el<b>' + t.date + '</b></span>' +
         '</div>' +
         (isAdmin ? '<a class="admin-del" data-admin-del="' + t.id + '">Eliminar (admin)</a>' : '') +
       '</div>';
@@ -942,21 +962,22 @@
     var n = (CANDIDATES[t.id] || []).length;
     var st = TASK_STATUS[t.id];
     var statusTag = (st && st.status === 'asignada')
-      ? '<span class="tag" style="background:rgba(47,208,232,0.2);color:var(--navy);">' + (st.completed ? 'Completada · ' : 'Asignada a ') + esc(st.assignedTo) + '</span>'
-      : '<span class="tag" style="background:rgba(27,86,168,0.08);">Abierta</span>';
+      ? '<span class="tag" style="background:rgba(47,208,232,0.2);color:var(--navy);">' + (st.completed ? 'Completada · ' : 'Assignada a ') + esc(st.assignedTo) + '</span>'
+      : '<span class="tag" style="background:rgba(27,86,168,0.08);">Oberta</span>';
     return '' +
       '<div class="card">' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<span class="tag">' + esc(t.tag) + '</span>' + statusTag +
+          '<span class="tag">' + esc(catName(t.tag)) + '</span>' + statusTag +
         '</div>' +
         '<h3>' + esc(clip(t.title, 60)) + '</h3>' +
         '<p>' + esc(clip(t.cardDesc, 90)) + '</p>' +
         '<div class="card-foot">' +
-          '<span class="deadline">Se cierra el<b>' + t.date + '</b></span>' +
+          '<span class="price">' + esc(t.price) + '</span>' +
+          '<span class="deadline">Es tanca el<b>' + t.date + '</b></span>' +
         '</div>' +
         '<div class="mis-actions">' +
-          '<a data-cand="' + t.id + '">Ver candidatos' + (n ? ' (' + n + ')' : '') + '</a>' +
-          (st && st.status === 'asignada' ? '<a data-chat="' + t.id + '">Abrir chat</a><a data-ent="' + t.id + '">Entregas</a>' : '') +
+          '<a data-cand="' + t.id + '">Veure candidats' + (n ? ' (' + n + ')' : '') + '</a>' +
+          (st && st.status === 'asignada' ? '<a data-chat="' + t.id + '">Obrir xat</a><a data-ent="' + t.id + '">Lliuraments</a>' : '') +
           (st && st.status === 'asignada' ? '' : '<a data-edit="' + t.id + '">Editar</a>') +
           '<a data-del="' + t.id + '" class="danger">Eliminar</a>' +
         '</div>' +
@@ -972,6 +993,7 @@
   function renderTasks(){
     var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
     var cat = document.getElementById('filter-categoria').value;
+    var order = document.getElementById('filter-orden').value;
 
     var matches = TASKS.filter(function(t){
       if(TASK_STATUS[t.id]) return false;
@@ -979,6 +1001,16 @@
       var matchesCat = !cat || t.tag === cat;
       return matchesQ && matchesCat;
     });
+
+    if(order === 'precio-asc' || order === 'precio-desc'){
+      matches = matches.slice().sort(function(a, b){
+        var pa = parsePrice(a.price), pb = parsePrice(b.price);
+        if(pa === null && pb === null) return 0;
+        if(pa === null) return 1;
+        if(pb === null) return -1;
+        return order === 'precio-asc' ? pa - pb : pb - pa;
+      });
+    }
 
     var totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
     if(currentPage > totalPages) currentPage = totalPages;
@@ -998,9 +1030,9 @@
     });
 
     document.getElementById('no-results').style.display = (matches.length === 0) ? 'block' : 'none';
-    document.getElementById('results-count').textContent = matches.length + (matches.length === 1 ? ' resultado' : ' resultados');
+    document.getElementById('results-count').textContent = matches.length + (matches.length === 1 ? ' resultat' : ' resultats');
 
-    document.getElementById('pag-info').textContent = 'Página ' + currentPage + ' de ' + totalPages;
+    document.getElementById('pag-info').textContent = 'Pàgina ' + currentPage + ' de ' + totalPages;
     document.getElementById('pag-prev').classList.toggle('disabled', currentPage <= 1);
     document.getElementById('pag-next').classList.toggle('disabled', currentPage >= totalPages);
     document.getElementById('pagination').style.display = totalPages <= 1 ? 'none' : 'flex';
@@ -1017,6 +1049,9 @@
   document.getElementById('filter-categoria').addEventListener('change', function(){
     currentPage = 1; renderTasks();
   });
+  document.getElementById('filter-orden').addEventListener('change', function(){
+    currentPage = 1; renderTasks();
+  });
   document.getElementById('search-input').addEventListener('input', function(){
     goToView('home');
     currentPage = 1;
@@ -1027,26 +1062,32 @@
     var t = TASKS.find(function(x){ return x.id === id; });
     if(!t) return;
     document.getElementById('det-title').textContent = t.title;
-    document.getElementById('det-tag').textContent = t.tag;
+    document.getElementById('det-tag').textContent = catName(t.tag);
     document.getElementById('det-desc').innerHTML = t.desc.map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
     var ownerAcc = getAccount(t.owner);
     currentDetailTaskId = id;
-    document.getElementById('det-due').textContent = 'El plazo se cierra el ' + t.date;
+    document.getElementById('det-due').textContent = 'El termini es tanca el ' + t.date;
     var oc = document.getElementById('det-owner');
     if(ownerAcc){
       setAvatar(document.getElementById('det-owner-avatar'), ownerAcc);
       document.getElementById('det-owner-name').textContent = ownerAcc.name;
-      document.getElementById('det-owner-meta').textContent = ratingOf(ownerAcc) + ' · Ver perfil';
+      document.getElementById('det-owner-meta').textContent = ratingOf(ownerAcc) + ' · Veure perfil';
       oc.style.display = 'inline-flex';
       oc.onclick = function(e){ if(e) e.preventDefault(); openUserProfile(t.owner); };
     } else { oc.style.display = 'none'; }
+    document.getElementById('det-price').textContent = t.price;
+    var pn2 = parsePrice(t.price);
+    var um2 = /€(\/.*)$/.exec(t.price);
+    detUnit = um2 ? um2[1] : '';
+    document.getElementById('det-offer').value = pn2 === null ? '' : String(pn2);
+    document.getElementById('det-offer-label').textContent = 'Fes una oferta (€' + detUnit + ')';
     document.getElementById('det-msg').value = '';
     document.getElementById('det-apply-note').style.display = 'none';
     document.getElementById('det-admin').style.display = isAdmin ? 'flex' : 'none';
     document.getElementById('det-admin-chat').style.display = (isAdmin && TASK_STATUS[id]) ? 'inline-block' : 'none';
     var back = document.getElementById('det-back');
     back.dataset.viewLink = from === 'admin' ? 'admin' : 'home';
-    back.textContent = from === 'admin' ? '← Volver a tareas globales' : '← Volver a tareas';
+    back.textContent = from === 'admin' ? '← Tornar a tasques globals' : '← Tornar a tasques';
     goToView('detalle');
   }
 
@@ -1057,13 +1098,17 @@
     if(!t) return;
     if(!currentUser){ pendingView = 'detalle'; goToView('login'); return; }
     if(needSb() || guardBlocked()) return;
-    if(t.owner === currentUser.id) return say('Esta tarea es tuya, no puedes presentarte a ella.');
-    if(TASK_STATUS[t.id]) return say('Esta tarea ya tiene un candidato aceptado.');
-    if((CANDIDATES[t.id] || []).some(function(c){ return c.userId === currentUser.id; })) return say('Ya te has presentado a esta oferta.');
-    var msg = document.getElementById('det-msg').value.trim() || 'Me interesa esta tarea, puedo empezar cuanto antes.';
-    var r = await sb.from('applications').insert({ task_id: t.id, user_id: currentUser.id, message: msg });
+    if(t.owner === currentUser.id) return say('Aquesta tasca és teva, no t’hi pots presentar.');
+    if(TASK_STATUS[t.id]) return say('Aquesta tasca ja té un candidat acceptat.');
+    if((CANDIDATES[t.id] || []).some(function(c){ return c.userId === currentUser.id; })) return say('Ja t’has presentat a aquesta oferta.');
+    var rawOffer = document.getElementById('det-offer').value.trim();
+    var on = Number(rawOffer);
+    if(!/^\d+(\.\d{1,2})?$/.test(rawOffer) || !(on > 0) || on > 100000) return say('L’oferta ha de ser un nombre positiu (per exemple 50 o 12,50), sense lletres ni signes.', true);
+    var price = String(Math.round(on * 100) / 100).replace('.', ',') + '€' + detUnit;
+    var msg = document.getElementById('det-msg').value.trim() || 'M’interessa aquesta tasca, puc començar com abans millor.';
+    var r = await sb.from('applications').insert({ task_id: t.id, user_id: currentUser.id, price: price, message: msg });
     if(r.error) return fail(r.error);
-    say('Candidatura enviada. El cliente la verá en "Ver candidatos".');
+    say('Candidatura enviada. El client la veurà a "Veure candidats".');
     loadAll();
   }
 
@@ -1147,10 +1192,10 @@
   function deleteTask(id){
     var t = TASKS.find(function(x){ return x.id === id; });
     if(!t || needSb()) return;
-    showConfirm('¿Seguro que quieres eliminar "' + t.title + '"? Esta acción no se puede deshacer.', 'Eliminar', async function(){
+    showConfirm('Segur que vols eliminar "' + t.title + '"? Aquesta acció no es pot desfer.', 'Eliminar', async function(){
       var r = await sb.from('tasks').delete().eq('id', id).select();
       if(r.error) return fail(r.error);
-      if(!r.data || !r.data.length) return fail({ message: 'No tienes permiso para eliminar esta tarea.' });
+      if(!r.data || !r.data.length) return fail({ message: 'No tens permís per eliminar aquesta tasca.' });
       await loadAll();
       if(currentDetailTaskId === id){
         currentDetailTaskId = null;
@@ -1166,24 +1211,28 @@
     editingUnit = '';
     document.getElementById('crear-form').reset();
     document.getElementById('crear-msg').style.display = 'none';
-    document.getElementById('crear-heading').textContent = 'Crear una tarea';
-    document.getElementById('crear-sub').textContent = 'Describe lo que necesitas. Cuanto más claro seas, mejores propuestas recibirás.';
-    document.getElementById('crear-submit-btn').textContent = 'Publicar tarea';
+    document.getElementById('crear-heading').textContent = 'Crear una tasca';
+    document.getElementById('crear-sub').textContent = 'Descriu el que necessites. Com més clar siguis, millors propostes rebràs.';
+    document.getElementById('crear-submit-btn').textContent = 'Publicar tasca';
   }
 
   function editTask(id){
     var t = TASKS.find(function(x){ return x.id === id; });
     if(!t) return;
-    if(TASK_STATUS[id]){ toast('Esta tarea ya tiene un candidato aceptado y no se puede editar.', true); return; }
+    if(TASK_STATUS[id]){ toast('Aquesta tasca ja té un candidat acceptat i no es pot editar.', true); return; }
     editingId = id;
     document.getElementById('titulo').value = t.title;
     document.getElementById('categoria').value = t.tag;
     document.getElementById('descripcion').value = t.desc.join('\n\n');
+    var pn = parsePrice(t.price);
+    document.getElementById('precio').value = pn === null ? '' : String(pn);
+    var um = /€(\/.*)$/.exec(t.price);
+    editingUnit = um ? um[1] : '';
     var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t.date);
     document.getElementById('plazo').value = m ? (m[3] + '-' + pad2(m[2]) + '-' + pad2(m[1])) : '';
-    document.getElementById('crear-heading').textContent = 'Editar tarea';
-    document.getElementById('crear-sub').textContent = 'Modifica los datos y guarda los cambios.';
-    document.getElementById('crear-submit-btn').textContent = 'Guardar cambios';
+    document.getElementById('crear-heading').textContent = 'Editar tasca';
+    document.getElementById('crear-sub').textContent = 'Modifica les dades i desa els canvis.';
+    document.getElementById('crear-submit-btn').textContent = 'Desar els canvis';
     document.getElementById('crear-msg').style.display = 'none';
     skipResetOnce = true;
     goToView('crear');
@@ -1198,21 +1247,22 @@
     var isAssignedToOther = status && status.status === 'asignada' && status.assignedTo !== c.name;
     var footHtml;
     if(isAssignedToThis){
-      footHtml = '<span class="assigned-note">✓ Candidato aceptado</span><a class="btn btn-primary btn-small" data-chat="1">Abrir chat</a>';
+      footHtml = '<span class="assigned-note">✓ Candidat acceptat</span><a class="btn btn-primary btn-small" data-chat="1">Obrir xat</a>';
     } else if(isAssignedToOther){
-      footHtml = '<span class="muted-note">No seleccionado para esta tarea</span>';
+      footHtml = '<span class="muted-note">No seleccionat per a aquesta tasca</span>';
     } else {
-      footHtml = '<a class="btn btn-primary btn-small" data-accept="' + idx + '">Aceptar candidato</a>';
+      footHtml = '<a class="btn btn-primary btn-small" data-accept="' + idx + '">Acceptar candidat</a>';
     }
     return '' +
       '<div class="cand-card">' +
         '<div class="cand-head">' +
           '<span class="cand-name">' + esc(c.name) + '</span>' +
           '<span class="cand-meta">' + (c.userId && getAccount(c.userId) ? ratingOf(getAccount(c.userId)) : c.rating) + '</span>' +
+          '<span class="cand-price">' + esc(c.price) + '</span>' +
         '</div>' +
         '<p>' + esc(c.message) + '</p>' +
         '<div class="cand-foot">' +
-          '<a class="btn btn-outline btn-small" data-profile="' + idx + '">Ver perfil</a>' +
+          '<a class="btn btn-outline btn-small" data-profile="' + idx + '">Veure perfil</a>' +
           footHtml +
         '</div>' +
       '</div>';
@@ -1222,7 +1272,7 @@
     var t = TASKS.find(function(x){ return x.id === id; });
     if(!t) return;
     currentCandTaskId = id;
-    document.getElementById('cand-title').textContent = 'Candidatos — ' + t.title;
+    document.getElementById('cand-title').textContent = 'Candidats — ' + t.title;
     var list = CANDIDATES[id] || [];
     var status = TASK_STATUS[id];
     var listEl = document.getElementById('cand-list');
@@ -1249,7 +1299,7 @@
   function acceptCandidate(taskId, idx, afterFn){
     var c = (CANDIDATES[taskId] || [])[idx];
     if(!c || needSb() || guardBlocked()) return;
-    showConfirm('¿Aceptar a ' + c.name + ' para esta tarea? Se avisará al resto de candidatos de que no han sido seleccionados.', 'Aceptar', async function(){
+    showConfirm('Vols acceptar ' + c.name + ' per a aquesta tasca? S’avisarà la resta de candidats que no han estat seleccionats.', 'Acceptar', async function(){
       var r = await sb.rpc('accept_candidate', { p_task: taskId, p_user: c.userId });
       if(r.error) return fail(r.error);
       await loadAll();
@@ -1262,35 +1312,35 @@
     var c = (CANDIDATES[taskId] || [])[idx];
     if(!c) return;
     document.getElementById('perfil-accept-wrap').style.display = 'block';
-    document.getElementById('perfil-back').textContent = '← Volver a candidatos';
+    document.getElementById('perfil-back').textContent = '← Tornar a candidats';
     profileBack = function(){ openCandidates(taskId); };
     var acc = c.userId ? getAccount(c.userId) : null;
     var src = acc || c;
     var av = document.getElementById('perfil-avatar');
     if(acc){ setAvatar(av, acc); } else { av.style.backgroundImage = ''; av.textContent = initials(c.name); }
     document.getElementById('perfil-nombre').textContent = src.name;
-    document.getElementById('perfil-meta').textContent = (acc ? ratingOf(acc) : c.rating) + ' · ' + src.memberSince;
+    document.getElementById('perfil-meta').textContent = (acc ? ratingOf(acc) : c.rating) + ' · ' + c.price + ' · ' + src.memberSince;
     document.getElementById('perfil-bio').textContent = src.bio;
     document.getElementById('perfil-skills').innerHTML = (src.skills || []).map(function(sk){ return '<span class="skill-pill">' + esc(sk) + '</span>'; }).join('');
     var revs = acc ? reviewsOf(acc) : (c.reviews || []);
     document.getElementById('perfil-reviews').innerHTML = revs.length ? revs.map(function(r){
       return '<div class="review"><div class="review-head"><span>' + esc(r.author) + '</span><span>' + r.rating + '</span></div><p>' + esc(r.comment) + '</p></div>';
-    }).join('') : '<p style="color:var(--text-dim);font-size:.9rem;">Todavía no tiene valoraciones.</p>';
+    }).join('') : '<p style="color:var(--text-dim);font-size:.9rem;">Encara no té valoracions.</p>';
 
     var status = TASK_STATUS[taskId];
     var acceptBtn = document.getElementById('perfil-accept');
     if(status && status.status === 'asignada'){
       if(status.assignedTo === c.name){
-        acceptBtn.textContent = '✓ Candidato aceptado';
+        acceptBtn.textContent = '✓ Candidat acceptat';
         acceptBtn.style.pointerEvents = 'none';
         acceptBtn.style.opacity = '0.7';
       } else {
-        acceptBtn.textContent = 'No seleccionado para esta tarea';
+        acceptBtn.textContent = 'No seleccionat per a aquesta tasca';
         acceptBtn.style.pointerEvents = 'none';
         acceptBtn.style.opacity = '0.6';
       }
     } else {
-      acceptBtn.textContent = 'Aceptar candidato';
+      acceptBtn.textContent = 'Acceptar candidat';
       acceptBtn.style.pointerEvents = 'auto';
       acceptBtn.style.opacity = '1';
       acceptBtn.onclick = function(e){
@@ -1316,39 +1366,51 @@
     var n = (acc.completed || []).length;
     setAvatar(document.getElementById('perfil-avatar'), acc);
     document.getElementById('perfil-nombre').textContent = acc.name;
-    document.getElementById('perfil-meta').textContent = ratingOf(acc) + ' · ' + acc.memberSince + (n ? ' · ' + n + (n === 1 ? ' valoración' : ' valoraciones') : '');
+    document.getElementById('perfil-meta').textContent = ratingOf(acc) + ' · ' + acc.memberSince + (n ? ' · ' + n + (n === 1 ? ' valoració' : ' valoracions') : '');
     document.getElementById('perfil-bio').textContent = acc.bio || '';
     document.getElementById('perfil-skills').innerHTML = (acc.skills || []).map(function(sk){ return '<span class="skill-pill">' + esc(sk) + '</span>'; }).join('');
     var revs = reviewsOf(acc);
     document.getElementById('perfil-reviews').innerHTML = revs.length ? revs.map(function(r){
       return '<div class="review"><div class="review-head"><span>' + esc(r.author) + '</span><span>' + r.rating + '</span></div><p>' + esc(r.comment) + '</p></div>';
-    }).join('') : '<p style="color:var(--text-dim);font-size:.9rem;">Todavía no tiene valoraciones.</p>';
+    }).join('') : '<p style="color:var(--text-dim);font-size:.9rem;">Encara no té valoracions.</p>';
     document.getElementById('perfil-accept-wrap').style.display = 'none';
-    document.getElementById('perfil-back').textContent = '← Volver a la tarea';
+    document.getElementById('perfil-back').textContent = '← Tornar a la tasca';
     profileBack = function(){ goToView('detalle'); };
     setProfileReport(userId);
     goToView('perfil');
   }
+  document.getElementById('det-offer').addEventListener('keydown', function(e){
+    if(['-', '+', 'e', 'E'].indexOf(e.key) !== -1) e.preventDefault();
+  });
 
   function tomorrowISO(){
     var d = new Date(); d.setDate(d.getDate() + 1);
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
   }
   function refreshDateMin(){ document.getElementById('plazo').min = tomorrowISO(); }
+  document.getElementById('precio').addEventListener('keydown', function(e){
+    if(['-', '+', 'e', 'E'].indexOf(e.key) !== -1) e.preventDefault();
+  });
   document.getElementById('crear-form').addEventListener('submit', async function(e){
     e.preventDefault();
     if(!currentUser || needSb() || guardBlocked()) return;
     var msg = document.getElementById('crear-msg');
     var titulo = document.getElementById('titulo').value.trim();
     var descripcion = document.getElementById('descripcion').value.trim();
+    var rawPrice = document.getElementById('precio').value.trim();
     var plazoRaw = document.getElementById('plazo').value;
+    var n = Number(rawPrice);
+    if(!/^\d+(\.\d{1,2})?$/.test(rawPrice) || !(n > 0) || n > 100000){
+      return flash(msg, 'El pressupost ha de ser un nombre positiu (per exemple 50 o 12,50), sense lletres ni signes.', true);
+    }
     if(plazoRaw && plazoRaw < tomorrowISO()){
-      return flash(msg, 'La fecha límite debe ser a partir de mañana.', true);
+      return flash(msg, 'La data límit ha de ser a partir de demà.', true);
     }
     var row = {
       title: titulo, tag: document.getElementById('categoria').value,
       card_desc: descripcion.length > 90 ? descripcion.slice(0, 90).trim() + '…' : descripcion,
       description: descripcion,
+      price: String(Math.round(n * 100) / 100).replace('.', ',') + '€' + editingUnit,
       deadline: plazoRaw || null
     };
     var r;
@@ -1364,11 +1426,11 @@
   function pendCardHTML(t){
     var ow = getAccount(t.owner);
     var st = TASK_STATUS[t.id] || {};
-    return '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag">' + esc(t.tag) + '</span><span class="tag" style="background:rgba(47,208,232,0.2);color:var(--navy);">' + (st.completed ? 'Completada' : 'En curso') + '</span></div>' +
+    return '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag">' + esc(catName(t.tag)) + '</span><span class="tag" style="background:rgba(47,208,232,0.2);color:var(--navy);">' + (st.completed ? 'Completada' : 'En curs') + '</span></div>' +
       '<h3>' + esc(clip(t.title, 60)) + '</h3><p>' + esc(clip(t.cardDesc, 90)) + '</p>' +
-      '<p style="font-size:.82rem;">Cliente: <b>' + esc(ow ? ow.name : '—') + '</b></p>' +
-      '<div class="card-foot"><span class="deadline">Se cierra el<b>' + t.date + '</b></span></div>' +
-      '<div class="mis-actions"><a data-chat="' + t.id + '">Abrir chat con el cliente</a><a data-ent="' + t.id + '">Entregas</a></div></div>';
+      '<p style="font-size:.82rem;">Client: <b>' + esc(ow ? ow.name : '—') + '</b></p>' +
+      '<div class="card-foot"><span class="price">' + esc(st.agreedPrice || t.price) + '</span><span class="deadline">Es tanca el<b>' + t.date + '</b></span></div>' +
+      '<div class="mis-actions"><a data-chat="' + t.id + '">Obrir xat amb el client</a><a data-ent="' + t.id + '">Lliuraments</a></div></div>';
   }
   function renderPendientes(){
     var grid = document.getElementById('pendientes-grid');
@@ -1394,10 +1456,10 @@
     var other = getAccount(isOwner ? st.assignedUserId : t.owner);
     currentChatTaskId = taskId;
     document.getElementById('chat-title').textContent = asAdmin
-      ? 'Chat: ' + (ow ? ow.name : '—') + ' ↔ ' + (wk ? wk.name : '—')
-      : 'Chat con ' + (other ? other.name : '—');
+      ? 'Xat: ' + (ow ? ow.name : '—') + ' ↔ ' + (wk ? wk.name : '—')
+      : 'Xat amb ' + (other ? other.name : '—');
     document.getElementById('chat-sub').textContent = t.title + ' · ' +
-      (asAdmin ? 'Vista de administrador (solo lectura)' : (isOwner ? 'Eres el cliente' : 'Eres quien realiza la tarea'));
+      (asAdmin ? 'Vista d’administrador (només lectura)' : (isOwner ? 'Ets el client' : 'Ets qui realitza la tasca'));
     document.getElementById('chat-form').style.display = asAdmin ? 'none' : 'flex';
     document.getElementById('chat-entregas').onclick = function(e){ if(e) e.preventDefault(); openEntregas(taskId); };
     var rb = document.getElementById('chat-report');
@@ -1406,7 +1468,7 @@
     rb.onclick = function(e){ if(e) e.preventDefault(); openReport({ userId: otherId, kind: 'chat', taskId: taskId }); };
     var back = document.getElementById('chat-back');
     back.dataset.viewLink = asAdmin ? (from === 'reportado' ? 'reportado' : 'admin') : 'mistareas';
-    back.textContent = asAdmin ? (from === 'reportado' ? '← Volver a la persona reportada' : '← Volver al panel') : '← Volver a mis tareas';
+    back.textContent = asAdmin ? (from === 'reportado' ? '← Tornar a la persona reportada' : '← Tornar al panell') : '← Tornar a les meves tasques';
     goToView('chat');
     renderChat();
   }
@@ -1416,7 +1478,7 @@
     box.innerHTML = msgs.map(function(m){
       if(m.system) return '<div class="bubble sys">' + esc(m.text) + '</div>';
       var mine = currentUser && m.from === currentUser.id;
-      var who = mine ? 'Tú' : esc((getAccount(m.from) || {}).name || '');
+      var who = mine ? 'Tu' : esc((getAccount(m.from) || {}).name || '');
       return '<div class="bubble ' + (mine ? 'me' : 'them') + '">' + esc(m.text) + '<small>' + who + ' · ' + m.time + '</small></div>';
     }).join('');
     box.scrollTop = box.scrollHeight;
@@ -1428,7 +1490,7 @@
     if(!text || !currentUser || !currentChatTaskId || needSb() || guardBlocked()) return;
     var tid = currentChatTaskId;
     inp.value = '';
-    (CHATS[tid] = CHATS[tid] || []).push({ from: currentUser.id, text: text, time: new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}) });
+    (CHATS[tid] = CHATS[tid] || []).push({ from: currentUser.id, text: text, time: new Date().toLocaleTimeString('ca-ES', {hour:'2-digit', minute:'2-digit'}) });
     renderChat();
     var r = await sb.from('messages').insert({ task_id: tid, sender: currentUser.id, body: text });
     if(r.error){ fail(r.error); loadAll(); }
@@ -1440,20 +1502,20 @@
   function admRowHTML(t, closed){
     var ow = getAccount(t.owner), st = TASK_STATUS[t.id];
     var n = (CHATS[t.id] || []).length;
-    var meta = esc(t.tag) + ' · ' + (closed
-      ? 'Cliente: ' + esc(ow ? ow.name : '—') + ' ↔ Realiza: ' + esc(st.assignedTo) + ' · ' + n + (n === 1 ? ' mensaje' : ' mensajes')
-      : 'Cliente: ' + esc(ow ? ow.name : '—') + ' · Cierra el ' + esc(t.date));
+    var meta = esc(catName(t.tag)) + ' · ' + (closed
+      ? 'Client: ' + esc(ow ? ow.name : '—') + ' ↔ Realitza: ' + esc(st.assignedTo) + ' · Acordat: ' + esc(st.agreedPrice) + ' · ' + n + (n === 1 ? ' missatge' : ' missatges')
+      : 'Client: ' + esc(ow ? ow.name : '—') + ' · ' + esc(t.price) + ' · Tanca el ' + esc(t.date));
     return '<div class="done-item"><div class="done-main"><b>' + esc(t.title) + '</b><span class="cand-meta">' + meta + '</span></div>' +
       '<div class="mis-actions" style="border:none;margin:0;padding:0;">' +
-      (closed ? '<a data-adm-chat="' + t.id + '">Ver chat</a>' : '') +
-      '<a data-adm-info="' + t.id + '">Más información</a>' +
+      (closed ? '<a data-adm-chat="' + t.id + '">Veure xat</a>' : '') +
+      '<a data-adm-info="' + t.id + '">Més informació</a>' +
       '<a class="danger" data-adm-del="' + t.id + '">Eliminar</a></div></div>';
   }
   function renderAdmin(){
     if(!isAdmin) return;
     var closed = TASKS.filter(function(t){ return TASK_STATUS[t.id]; });
     var open = TASKS.filter(function(t){ return !TASK_STATUS[t.id]; });
-    var empty = '<p style="color:var(--text-dim);">No hay tareas en esta lista.</p>';
+    var empty = '<p style="color:var(--text-dim);">No hi ha tasques en aquesta llista.</p>';
     var c = document.getElementById('adm-closed'), o = document.getElementById('adm-open');
     c.innerHTML = closed.length ? closed.map(function(t){ return admRowHTML(t, true); }).join('') : empty;
     o.innerHTML = open.length ? open.map(function(t){ return admRowHTML(t, false); }).join('') : empty;
@@ -1475,12 +1537,12 @@
     document.getElementById('nav-admin').style.display = isAdmin ? '' : 'none';
     var el = document.getElementById('nav-account');
     if(currentUser){
-      el.innerHTML = '<a id="nav-profile" style="display:flex;align-items:center;gap:8px;color:#fff;"><span class="avatar" id="nav-avatar" style="width:28px;height:28px;font-size:.7rem;"></span>' + esc(currentUser.name) + '</a><a id="nav-logout">Cerrar sesión</a>';
+      el.innerHTML = '<a id="nav-profile" style="display:flex;align-items:center;gap:8px;color:#fff;"><span class="avatar" id="nav-avatar" style="width:28px;height:28px;font-size:.7rem;"></span>' + esc(currentUser.name) + '</a><a id="nav-logout">Tancar sessió</a>';
       setAvatar(document.getElementById('nav-avatar'), currentUser);
       document.getElementById('nav-profile').addEventListener('click', function(e){ e.preventDefault(); goToView('miperfil'); });
       document.getElementById('nav-logout').addEventListener('click', function(e){ e.preventDefault(); logout(); });
     } else {
-      el.innerHTML = '<a id="nav-login" class="btn btn-primary btn-small">Iniciar sesión</a>';
+      el.innerHTML = '<a id="nav-login" class="btn btn-primary btn-small">Iniciar sessió</a>';
       document.getElementById('nav-login').addEventListener('click', function(e){ e.preventDefault(); goToView('login'); });
     }
   }
@@ -1499,11 +1561,11 @@
   function showAuthForm(which){
     var forms = { login: 'login-form', register: 'register-form', forgot: 'forgot-form', reset: 'reset-form', pending: 'auth-pending' };
     Object.keys(forms).forEach(function(k){ document.getElementById(forms[k]).style.display = k === which ? 'flex' : 'none'; });
-    var titles = { login: 'Iniciar sesión', register: 'Crear cuenta', forgot: 'Recuperar contraseña', reset: 'Nueva contraseña', pending: 'Confirma tu correo' };
+    var titles = { login: 'Iniciar sessió', register: 'Crear compte', forgot: 'Recuperar contrasenya', reset: 'Nova contrasenya', pending: 'Confirma el teu correu' };
     document.getElementById('auth-heading').textContent = titles[which];
   }
   function showLoginNote(){
-    document.getElementById('login-note').textContent = pendingView ? 'Inicia sesión para continuar.' : '';
+    document.getElementById('login-note').textContent = pendingView ? 'Inicia sessió per continuar.' : '';
     ['login-error', 'login-resend', 'register-error', 'forgot-msg', 'reset-error', 'pending-msg'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
     showAuthForm(recoveryMode ? 'reset' : 'login');
   }
@@ -1532,36 +1594,36 @@
     var name = document.getElementById('reg-name').value.trim();
     var email = document.getElementById('reg-email').value.trim().toLowerCase();
     var pass = document.getElementById('reg-pass').value, pass2 = document.getElementById('reg-pass2').value;
-    if(!name) return bad('Escribe tu nombre.');
-    if(pass.length < 8) return bad('La contraseña debe tener al menos 8 caracteres.');
-    if(pass !== pass2) return bad('Las contraseñas no coinciden.');
-    if(!document.getElementById('reg-accept').checked) return bad('Debes aceptar la política de privacidad para crear la cuenta.');
+    if(!name) return bad('Escriu el teu nom.');
+    if(pass.length < 8) return bad('La contrasenya ha de tenir almenys 8 caràcters.');
+    if(pass !== pass2) return bad('Les contrasenyes no coincideixen.');
+    if(!document.getElementById('reg-accept').checked) return bad('Has d’acceptar la política de privadesa per crear el compte.');
     err.style.display = 'none';
     var r = await sb.auth.signUp({ email: email, password: pass, options: { data: { name: name, privacy_accepted_at: new Date().toISOString() }, emailRedirectTo: authRedirectUrl() } });
     if(r.error) return bad(authError(r.error));
     var u = r.data && r.data.user;
-    if(!r.data.session && u && u.identities && u.identities.length === 0) return bad('Ya existe una cuenta con ese correo. Inicia sesión o recupera tu contraseña.');
+    if(!r.data.session && u && u.identities && u.identities.length === 0) return bad('Ja existeix un compte amb aquest correu. Inicia sessió o recupera la contrasenya.');
     form.reset();
     if(!r.data.session){ pendingEmail = email; showPending(email); return; }
     login(r.data.session);
   });
 
   var SKILL_CATALOG = {
-    'Informática y tecnología': ['JavaScript','TypeScript','Python','Java','C#','PHP','HTML y CSS','React','Node.js','SQL','WordPress','Desarrollo web','Desarrollo de apps móviles','Bases de datos','Git','Testing y QA','Ciberseguridad','Administración de sistemas','Soporte técnico','Análisis de datos','Inteligencia artificial','Automatización de procesos','Excel avanzado'],
-    'Diseño y creatividad': ['Diseño gráfico','Diseño de logotipos','Branding','Ilustración digital','Photoshop','Illustrator','Figma','Diseño UX/UI','Diseño editorial','Diseño de packaging','Motion graphics','Animación 2D','Modelado 3D','Retoque fotográfico'],
-    'Audio, vídeo y fotografía': ['Edición de vídeo','Premiere Pro','After Effects','DaVinci Resolve','Producción musical','Mezcla y masterización','Grabación de audio','Locución','Podcasting','Subtitulado','Guion audiovisual','Fotografía de eventos','Fotografía de retrato','Fotografía de producto'],
-    'Marketing y redes sociales': ['Community management','Gestión de redes sociales','SEO','SEM y Google Ads','Meta Ads','Email marketing','Marketing de contenidos','Copywriting','Analítica web','Estrategia de marca','E-commerce','Shopify','Investigación de mercado','Relaciones públicas','Marketing de influencers'],
-    'Redacción y traducción': ['Redacción de contenidos','Corrección de textos','Edición de textos','Redacción técnica','Guionismo','Ghostwriting','Transcripción','Traducción inglés-español','Traducción alemán-español','Traducción francés-español','Traducción italiano-español','Traducción jurada'],
-    'Idiomas': ['Inglés','Alemán','Francés','Italiano','Portugués','Chino mandarín','Árabe','Catalán','Euskera','Gallego','Español para extranjeros','Preparación de exámenes de idiomas'],
-    'Educación y formación': ['Clases de refuerzo','Apoyo escolar','Matemáticas','Física y química','Lengua y literatura','Historia','Biología','Clases de música','Piano','Guitarra','Canto','Clases de programación','Técnicas de estudio','Preparación de oposiciones','Tutorías universitarias','Educación infantil','Monitor de tiempo libre'],
-    'Administración y finanzas': ['Contabilidad','Gestión administrativa','Facturación','Declaración de la renta','Nóminas y recursos humanos','Gestión de proyectos','Gestión de agenda','Secretariado','Introducción de datos','Presupuestos','Asesoría fiscal básica','Atención telefónica'],
-    'Atención al cliente y ventas': ['Atención al cliente','Ventas','Telemarketing','Gestión de reclamaciones','Negociación','Captación de clientes','CRM','Soporte al cliente por chat'],
-    'Hogar y mantenimiento': ['Limpieza del hogar','Planchado','Montaje de muebles','Bricolaje','Fontanería básica','Electricidad básica','Pintura de interiores','Carpintería','Jardinería','Reparaciones del hogar','Mudanzas','Pequeñas reformas'],
-    'Cuidado de personas y mascotas': ['Cuidado de niños','Canguro','Cuidado de personas mayores','Acompañamiento a mayores','Primeros auxilios','Paseo de perros','Cuidado de mascotas','Adiestramiento canino','Peluquería canina'],
-    'Hostelería y eventos': ['Camarero/a','Barista','Coctelería','Cocina','Repostería','Catering','Organización de eventos','Decoración de eventos','Animación infantil','DJ'],
-    'Salud y bienestar': ['Entrenamiento personal','Monitor deportivo','Yoga','Pilates','Mindfulness','Coaching','Asesoramiento nutricional básico','Masaje relajante'],
-    'Transporte y logística': ['Carné de conducir B','Reparto a domicilio','Mensajería','Conducción de furgoneta','Gestión de almacén','Embalaje'],
-    'Habilidades personales': ['Trabajo en equipo','Comunicación','Organización','Puntualidad','Responsabilidad','Creatividad','Resolución de problemas','Adaptabilidad','Liderazgo','Gestión del tiempo','Proactividad','Empatía','Paciencia','Atención al detalle','Autonomía']
+    'Informàtica i tecnologia': ['JavaScript','TypeScript','Python','Java','C#','PHP','HTML i CSS','React','Node.js','SQL','WordPress','Desenvolupament web','Desenvolupament d’apps mòbils','Bases de dades','Git','Testing i QA','Ciberseguretat','Administració de sistemes','Suport tècnic','Anàlisi de dades','Intel·ligència artificial','Automatització de processos','Excel avançat'],
+    'Disseny i creativitat': ['Disseny gràfic','Disseny de logotips','Branding','Il·lustració digital','Photoshop','Illustrator','Figma','Disseny UX/UI','Disseny editorial','Disseny de packaging','Motion graphics','Animació 2D','Modelatge 3D','Retoc fotogràfic'],
+    'Àudio, vídeo i fotografia': ['Edició de vídeo','Premiere Pro','After Effects','DaVinci Resolve','Producció musical','Mescla i masterització','Gravació d’àudio','Locució','Podcasting','Subtitulat','Guió audiovisual','Fotografia d’esdeveniments','Fotografia de retrat','Fotografia de producte'],
+    'Màrqueting i xarxes socials': ['Community management','Gestió de xarxes socials','SEO','SEM i Google Ads','Meta Ads','Email màrqueting','Màrqueting de continguts','Copywriting','Analítica web','Estratègia de marca','E-commerce','Shopify','Recerca de mercat','Relacions públiques','Màrqueting d’influencers'],
+    'Redacció i traducció': ['Redacció de continguts','Correcció de textos','Edició de textos','Redacció tècnica','Guionisme','Ghostwriting','Transcripció','Traducció anglès-espanyol','Traducció alemany-espanyol','Traducció francès-espanyol','Traducció italià-espanyol','Traducció jurada'],
+    'Idiomes': ['Anglès','Alemany','Francès','Italià','Portuguès','Xinès mandarí','Àrab','Català','Euskera','Gallec','Espanyol per a estrangers','Preparació d’exàmens d’idiomes'],
+    'Educació i formació': ['Classes de reforç','Suport escolar','Matemàtiques','Física i química','Llengua i literatura','Història','Biologia','Classes de música','Piano','Guitarra','Cant','Classes de programació','Tècniques d’estudi','Preparació d’oposicions','Tutories universitàries','Educació infantil','Monitor de lleure'],
+    'Administració i finances': ['Comptabilitat','Gestió administrativa','Facturació','Declaració de la renda','Nòmines i recursos humans','Gestió de projectes','Gestió d’agenda','Secretariat','Introducció de dades','Pressupostos','Assessoria fiscal bàsica','Atenció telefònica'],
+    'Atenció al client i vendes': ['Atenció al client','Vendes','Telemàrqueting','Gestió de reclamacions','Negociació','Captació de clients','CRM','Suport al client per xat'],
+    'Llar i manteniment': ['Neteja de la llar','Planxat','Muntatge de mobles','Bricolatge','Lampisteria bàsica','Electricitat bàsica','Pintura d’interiors','Fusteria','Jardineria','Reparacions de la llar','Mudances','Petites reformes'],
+    'Cura de persones i mascotes': ['Cura de nens','Cangur','Cura de persones grans','Acompanyament a gent gran','Primers auxilis','Passeig de gossos','Cura de mascotes','Ensinistrament caní','Perruqueria canina'],
+    'Hostaleria i esdeveniments': ['Cambrer/a','Barista','Coctelleria','Cuina','Rebosteria','Càtering','Organització d’esdeveniments','Decoració d’esdeveniments','Animació infantil','DJ'],
+    'Salut i benestar': ['Entrenament personal','Monitor esportiu','Ioga','Pilates','Mindfulness','Coaching','Assessorament nutricional bàsic','Massatge relaxant'],
+    'Transport i logística': ['Carnet de conduir B','Repartiment a domicili','Missatgeria','Conducció de furgoneta','Gestió de magatzem','Embalatge'],
+    'Habilitats personals': ['Treball en equip','Comunicació','Organització','Puntualitat','Responsabilitat','Creativitat','Resolució de problemes','Adaptabilitat','Lideratge','Gestió del temps','Proactivitat','Empatia','Paciència','Atenció al detall','Autonomia']
   };
   function norm(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function populateSkillCats(){
@@ -1571,12 +1633,12 @@
 
   function ratingOf(acc){
     var d = acc.completed || [];
-    if(!d.length) return 'Nuevo';
+    if(!d.length) return 'Nou';
     var sum = d.reduce(function(t, j){ return t + j.rating; }, 0);
     return (sum / d.length).toFixed(1) + ' ★';
   }
   function reviewsOf(acc){
-    return (acc.completed || []).map(function(j){ return { author: j.client + (j.role ? ' (como ' + j.role + ')' : ''), rating: j.rating.toFixed(1) + ' ★', comment: j.comment }; });
+    return (acc.completed || []).map(function(j){ return { author: j.client + (j.role ? ' (com a ' + roleName(j.role) + ')' : ''), rating: j.rating.toFixed(1) + ' ★', comment: j.comment }; });
   }
   function setAvatar(el, acc){
     if(acc.avatar && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(acc.avatar)){
@@ -1597,16 +1659,16 @@
 
   function doneHTML(j){
     return '<div class="done-item"><div class="done-main"><b>' + esc(j.title) + '</b>' +
-      '<span class="cand-meta">' + (j.role ? 'Valoración de ' + esc(j.client) + ' (como ' + esc(j.role) + ')' : 'Cliente: ' + esc(j.client)) + ' · ' + esc(j.date) + '</span>' +
-      '<p>“' + esc(j.comment || 'Sin comentario') + '”</p></div>' +
+      '<span class="cand-meta">' + (j.role ? 'Valoració de ' + esc(j.client) + ' (com a ' + esc(roleName(j.role)) + ')' : 'Client: ' + esc(j.client)) + ' · ' + esc(j.date) + (j.price ? ' · ' + esc(j.price) : '') + '</span>' +
+      '<p>“' + esc(j.comment || 'Sense comentari') + '”</p></div>' +
       '<span class="rating-badge">' + j.rating.toFixed(1) + ' ★</span></div>';
   }
   function renderSkills(){
     var box = document.getElementById('mp-skills');
     var sk = currentUser ? currentUser.skills : [];
     box.innerHTML = sk.length ? sk.map(function(t, i){
-      return '<span class="skill-pill removable">' + esc(t) + '<button type="button" data-rm="' + i + '" aria-label="Quitar ' + esc(t) + '">×</button></span>';
-    }).join('') : '<span class="muted-note">Aún no has añadido aptitudes.</span>';
+      return '<span class="skill-pill removable">' + esc(t) + '<button type="button" data-rm="' + i + '" aria-label="Treure ' + esc(t) + '">×</button></span>';
+    }).join('') : '<span class="muted-note">Encara no has afegit aptituds.</span>';
     box.querySelectorAll('[data-rm]').forEach(function(b){
       b.addEventListener('click', function(){ currentUser.skills.splice(Number(b.dataset.rm), 1); saveProfile({ skills: currentUser.skills }); renderSkills(); });
     });
@@ -1627,7 +1689,7 @@
         items.map(function(n){ return '<button type="button" class="skill-opt" data-add="' + esc(n) + '">+ ' + esc(n) + '</button>'; }).join('') +
         '</div></div>';
     });
-    box.innerHTML = html || '<span class="muted-note">No hay aptitudes que coincidan con tu búsqueda.</span>';
+    box.innerHTML = html || '<span class="muted-note">No hi ha aptituds que coincideixin amb la teva cerca.</span>';
     box.querySelectorAll('[data-add]').forEach(function(b){
       b.addEventListener('click', function(){ addSkill(b.dataset.add); });
     });
@@ -1636,8 +1698,8 @@
     if(!currentUser || !name) return;
     var msg = document.getElementById('mp-skill-msg');
     var sk = currentUser.skills;
-    if(sk.length >= 15) return flash(msg, 'Puedes tener hasta 15 aptitudes.', true);
-    if(sk.some(function(t){ return norm(t) === norm(name); })) return flash(msg, 'Esa aptitud ya está en tu lista.', true);
+    if(sk.length >= 15) return flash(msg, 'Pots tenir fins a 15 aptituds.', true);
+    if(sk.some(function(t){ return norm(t) === norm(name); })) return flash(msg, 'Aquesta aptitud ja és a la teva llista.', true);
     sk.push(name);
     saveProfile({ skills: sk });
     msg.style.display = 'none';
@@ -1657,9 +1719,9 @@
     document.getElementById('mp-skill-cat').value = '';
     renderSkills();
     var done = a.completed || [];
-    document.getElementById('mp-summary').textContent = done.length ? ratingOf(a) + ' de media · ' + done.length + (done.length === 1 ? ' valoración' : ' valoraciones') : '';
+    document.getElementById('mp-summary').textContent = done.length ? ratingOf(a) + ' de mitjana · ' + done.length + (done.length === 1 ? ' valoració' : ' valoracions') : '';
     document.getElementById('mp-done').innerHTML = done.length ? done.map(doneHTML).join('') :
-      '<p style="color:var(--text-dim);">Aún no tienes valoraciones. Cuando completes una tarea, la otra parte podrá valorarte y aparecerá aquí.</p>';
+      '<p style="color:var(--text-dim);">Encara no tens valoracions. Quan completis una tasca, l’altra part et podrà valorar i apareixerà aquí.</p>';
   }
 
   document.getElementById('mp-bio').addEventListener('input', function(){
@@ -1683,8 +1745,8 @@
     var name = document.getElementById('mp-name').value.trim();
     var pass = document.getElementById('mp-pass').value;
     var bio = document.getElementById('mp-bio').value.trim();
-    if(!name) return flash(msg, 'El nombre no puede estar vacío.', true);
-    if(pass && pass.length < 8) return flash(msg, 'La nueva contraseña debe tener al menos 8 caracteres.', true);
+    if(!name) return flash(msg, 'El nom no pot estar buit.', true);
+    if(pass && pass.length < 8) return flash(msg, 'La nova contrasenya ha de tenir almenys 8 caràcters.', true);
     var r = await sb.from('profiles').update({ name: name, bio: bio }).eq('id', a.id);
     if(r.error) return flash(msg, safeMsg(r.error), true);
     if(pass){
@@ -1694,19 +1756,19 @@
     a.name = name; a.bio = bio;
     document.getElementById('mp-pass').value = '';
     renderAll();
-    flash(msg, 'Cambios guardados.', false);
+    flash(msg, 'Canvis desats.', false);
   });
   document.getElementById('mp-file').addEventListener('change', function(){
     var input = this, f = input.files && input.files[0];
     var msg = document.getElementById('mp-photo-msg');
     if(!f) return;
-    if(!/^image\//.test(f.type)){ flash(msg, 'El archivo debe ser una imagen.', true); input.value = ''; return; }
-    if(f.size > 5 * 1024 * 1024){ flash(msg, 'La imagen no puede pesar más de 5 MB.', true); input.value = ''; return; }
+    if(!/^image\//.test(f.type)){ flash(msg, 'El fitxer ha de ser una imatge.', true); input.value = ''; return; }
+    if(f.size > 5 * 1024 * 1024){ flash(msg, 'La imatge no pot pesar més de 5 MB.', true); input.value = ''; return; }
     var reader = new FileReader();
-    reader.onerror = function(){ flash(msg, 'No se pudo leer la imagen.', true); };
+    reader.onerror = function(){ flash(msg, 'No s’ha pogut llegir la imatge.', true); };
     reader.onload = function(){
       var img = new Image();
-      img.onerror = function(){ flash(msg, 'No se pudo procesar la imagen.', true); };
+      img.onerror = function(){ flash(msg, 'No s’ha pogut processar la imatge.', true); };
       img.onload = function(){
         var side = Math.min(img.width, img.height);
         var cv = document.createElement('canvas');
@@ -1716,7 +1778,7 @@
         input.value = '';
         setAvatar(document.getElementById('mp-avatar'), currentUser);
         renderNavAccount();
-        flash(msg, 'Foto actualizada.', false);
+        flash(msg, 'Foto actualitzada.', false);
       };
       img.src = reader.result;
     };
@@ -1752,7 +1814,7 @@
     currentEntregasTaskId = taskId;
     ['ent-name', 'ent-note', 'rev-comment'].forEach(function(id){ document.getElementById(id).value = ''; });
     document.getElementById('ent-file').value = '';
-    document.getElementById('ent-file-label').textContent = 'Archivo (opcional, máximo ' + entMaxLabel() + ')';
+    document.getElementById('ent-file-label').textContent = 'Fitxer (opcional, màxim ' + entMaxLabel() + ')';
     document.getElementById('ent-final').checked = false;
     document.getElementById('rev-rating').value = '5';
     ['ent-msg', 'rev-msg'].forEach(function(id){ document.getElementById(id).style.display = 'none'; });
@@ -1760,25 +1822,25 @@
   }
   function deliveryHTML(d, n, canDecide){
     var pills = {
-      entregada: '<span class="rep-pill">Pendiente de revisión</span>',
-      aprobada: '<span class="rep-pill ok">Aprobada</span>',
-      auto_aprobada: '<span class="rep-pill ok">Aprobada automáticamente</span>',
-      rechazada: '<span class="rep-pill off">Cambios pedidos</span>'
+      entregada: '<span class="rep-pill">Pendent de revisió</span>',
+      aprobada: '<span class="rep-pill ok">Aprovada</span>',
+      auto_aprobada: '<span class="rep-pill ok">Aprovada automàticament</span>',
+      rechazada: '<span class="rep-pill off">Canvis demanats</span>'
     };
     var by = d.author ? getAccount(d.author) : null;
     var file = '';
-    if(d.file_path) file = '<a class="btn btn-outline btn-small" data-dl="' + d.id + '" style="align-self:flex-start;cursor:pointer;">Descargar «' + esc(d.file_name || 'archivo') + '» (' + fmtSize(d.file_size) + ')</a>';
-    else if(d.file_name) file = '<span class="muted-note">Archivo «' + esc(d.file_name) + '» eliminado</span>';
+    if(d.file_path) file = '<a class="btn btn-outline btn-small" data-dl="' + d.id + '" style="align-self:flex-start;cursor:pointer;">Descarregar «' + esc(d.file_name || 'fitxer') + '» (' + fmtSize(d.file_size) + ')</a>';
+    else if(d.file_name) file = '<span class="muted-note">Fitxer «' + esc(d.file_name) + '» eliminat</span>';
     var extra = '';
-    if(d.status === 'entregada') extra = '<span class="muted-note">Se aprobará automáticamente el ' + esc(fmtDate(d.auto_approve_at)) + ' si no se responde.</span>';
-    if(d.status === 'rechazada' && d.reject_reason) extra = '<p>Motivo: “' + esc(d.reject_reason) + '”</p>';
+    if(d.status === 'entregada') extra = '<span class="muted-note">S’aprovarà automàticament el ' + esc(fmtDate(d.auto_approve_at)) + ' si no es respon.</span>';
+    if(d.status === 'rechazada' && d.reject_reason) extra = '<p>Motiu: “' + esc(d.reject_reason) + '”</p>';
     var actions = '';
     if(canDecide && d.status === 'entregada'){
-      actions = '<div class="mis-actions" style="border:none;margin:0;padding:0;"><a data-ent-ok="' + d.id + '">Aprobar</a><a class="danger" data-ent-ko="' + d.id + '">Pedir cambios</a></div>' +
-        '<div class="field" data-ko-box="' + d.id + '" style="display:none;margin-top:6px;"><textarea maxlength="300" data-ko-text="' + d.id + '" placeholder="Explica qué hay que cambiar. El archivo de esta entrega se eliminará."></textarea>' +
-        '<a class="btn btn-small" data-ko-send="' + d.id + '" style="align-self:flex-start;background:#c23b3b;color:#fff;cursor:pointer;">Pedir cambios y eliminar archivo</a></div>';
+      actions = '<div class="mis-actions" style="border:none;margin:0;padding:0;"><a data-ent-ok="' + d.id + '">Aprovar</a><a class="danger" data-ent-ko="' + d.id + '">Demanar canvis</a></div>' +
+        '<div class="field" data-ko-box="' + d.id + '" style="display:none;margin-top:6px;"><textarea maxlength="300" data-ko-text="' + d.id + '" placeholder="Explica què cal canviar. El fitxer d’aquest lliurament s’eliminarà."></textarea>' +
+        '<a class="btn btn-small" data-ko-send="' + d.id + '" style="align-self:flex-start;background:#c23b3b;color:#fff;cursor:pointer;">Demanar canvis i eliminar fitxer</a></div>';
     }
-    return '<div class="done-item"><div class="done-main" style="gap:8px;flex:1;"><b>' + n + '. ' + esc(d.title) + (d.is_final ? ' · Entrega final' : '') + '</b>' +
+    return '<div class="done-item"><div class="done-main" style="gap:8px;flex:1;"><b>' + n + '. ' + esc(d.title) + (d.is_final ? ' · Lliurament final' : '') + '</b>' +
       '<span class="cand-meta">' + esc(by ? by.name : '—') + ' · ' + esc(fmtDateTime(d.created_at)) + '</span>' +
       (d.note ? '<p style="font-style:normal;">' + esc(d.note) + '</p>' : '') + file + extra + actions + '</div>' + (pills[d.status] || '') + '</div>';
   }
@@ -1792,14 +1854,14 @@
     var ow = getAccount(t.owner), wk = getAccount(st.assignedUserId);
     var list = deliveriesOf(tid);
     var ok = list.filter(function(d){ return d.status === 'aprobada' || d.status === 'auto_aprobada'; }).length;
-    document.getElementById('ent-title').textContent = 'Entregas — ' + t.title;
-    document.getElementById('ent-sub').textContent = 'Cliente: ' + (ow ? ow.name : '—') + ' · Realiza: ' + (wk ? wk.name : '—') + (asAdmin ? ' · Vista de administrador (solo lectura)' : '');
+    document.getElementById('ent-title').textContent = 'Lliuraments — ' + t.title;
+    document.getElementById('ent-sub').textContent = 'Client: ' + (ow ? ow.name : '—') + ' · Realitza: ' + (wk ? wk.name : '—') + (asAdmin ? ' · Vista d’administrador (només lectura)' : '');
     document.getElementById('ent-status').textContent = st.completed
-      ? '✓ Tarea completada el ' + fmtDate(st.completedAt) + '.'
-      : 'En curso · ' + list.length + (list.length === 1 ? ' entrega' : ' entregas') + ' (' + ok + ' aprobadas). La tarea se completa al aprobarse la entrega final.';
+      ? '✓ Tasca completada el ' + fmtDate(st.completedAt) + '.'
+      : 'En curs · ' + list.length + (list.length === 1 ? ' lliurament' : ' lliuraments') + ' (' + ok + ' aprovats). La tasca es completa en aprovar-se el lliurament final.';
     var back = document.getElementById('ent-back');
     back.dataset.viewLink = asAdmin ? 'admin' : 'mistareas';
-    back.textContent = asAdmin ? '← Volver al panel' : '← Volver a mis tareas';
+    back.textContent = asAdmin ? '← Tornar al panell' : '← Tornar a les meves tasques';
     document.getElementById('ent-new').style.display = (isWorker && !st.completed) ? 'flex' : 'none';
 
     var box = document.getElementById('ent-list'), keep = {};
@@ -1808,7 +1870,7 @@
       keep[ta.dataset.koText] = { v: ta.value, open: !!(b && b.style.display !== 'none') };
     });
     box.innerHTML = list.length ? list.map(function(d, i){ return deliveryHTML(d, i + 1, isOwner && !asAdmin); }).join('')
-      : '<p style="color:var(--text-dim);">' + (isWorker ? 'Todavía no has enviado ninguna entrega.' : 'El profesional todavía no ha enviado ninguna entrega.') + '</p>';
+      : '<p style="color:var(--text-dim);">' + (isWorker ? 'Encara no has enviat cap lliurament.' : 'El professional encara no ha enviat cap lliurament.') + '</p>';
     Object.keys(keep).forEach(function(id){
       var ta = box.querySelector('[data-ko-text="' + id + '"]'), b = box.querySelector('[data-ko-box="' + id + '"]');
       if(ta && b){ ta.value = keep[id].v; b.style.display = keep[id].open ? 'flex' : 'none'; }
@@ -1835,19 +1897,19 @@
     document.getElementById('rev-section').style.display = st.completed ? 'block' : 'none';
     document.getElementById('rev-list').innerHTML = revs.length ? revs.map(function(r){
       var tg = getAccount(r.target);
-      return '<div class="done-item"><div class="done-main"><b>' + esc(r.author_name || 'Cuenta eliminada') + ' valora a ' + esc(tg ? tg.name : '—') + ' como ' + esc(r.target_role) + '</b>' +
-        '<p>“' + esc(r.comment || 'Sin comentario') + '”</p></div><span class="rating-badge">' + Number(r.rating).toFixed(1) + ' ★</span></div>';
-    }).join('') : '<p style="color:var(--text-dim);">Todavía nadie ha valorado esta tarea.</p>';
+      return '<div class="done-item"><div class="done-main"><b>' + esc(r.author_name || 'Compte eliminat') + ' valora ' + esc(tg ? tg.name : '—') + ' com a ' + esc(roleName(r.target_role)) + '</b>' +
+        '<p>“' + esc(r.comment || 'Sense comentari') + '”</p></div><span class="rating-badge">' + Number(r.rating).toFixed(1) + ' ★</span></div>';
+    }).join('') : '<p style="color:var(--text-dim);">Encara ningú no ha valorat aquesta tasca.</p>';
     var mine = revs.some(function(r){ return r.author === currentUser.id; });
     var other = isOwner ? wk : ow;
-    document.getElementById('rev-sub').textContent = 'Valora a ' + (other ? other.name : 'la otra parte') + ' (' + (isOwner ? 'profesional' : 'cliente') + ')';
+    document.getElementById('rev-sub').textContent = 'Valora ' + (other ? other.name : 'l’altra part') + ' (' + (isOwner ? 'professional' : 'client') + ')';
     document.getElementById('rev-form').style.display = (!asAdmin && st.completed && !mine) ? 'flex' : 'none';
   }
   async function downloadDelivery(id){
     var d = DELIVERIES.find(function(x){ return x.id === id; });
     if(!d || !d.file_path || needSb()) return;
     var r = await sb.storage.from('entregas').createSignedUrl(d.file_path, 60, { download: d.file_name || true });
-    if(r.error || !r.data) return fail(r.error || { message: 'No se pudo descargar el archivo.' });
+    if(r.error || !r.data) return fail(r.error || { message: 'No s’ha pogut descarregar el fitxer.' });
     window.location.href = r.data.signedUrl;
   }
   async function sendDelivery(){
@@ -1855,19 +1917,19 @@
     var tid = currentEntregasTaskId, st = TASK_STATUS[tid];
     if(!currentUser || !st || st.assignedUserId !== currentUser.id || needSb() || guardBlocked()) return;
     var title = document.getElementById('ent-name').value.trim(), note = document.getElementById('ent-note').value.trim();
-    if(title.length < 3) return flash(msg, 'Escribe un título (mínimo 3 caracteres).', true);
+    if(title.length < 3) return flash(msg, 'Escriu un títol (mínim 3 caràcters).', true);
     var fi = document.getElementById('ent-file'), f = fi.files && fi.files[0];
     if(f){
-      if(f.size <= 0) return flash(msg, 'El archivo está vacío.', true);
-      if(f.size > ENT_MAX) return flash(msg, 'El archivo no puede pesar más de ' + entMaxLabel() + '.', true);
-      if(ENT_BAD_EXT.test(f.name)) return flash(msg, 'Por seguridad no se admiten archivos ejecutables o de script.', true);
+      if(f.size <= 0) return flash(msg, 'El fitxer està buit.', true);
+      if(f.size > ENT_MAX) return flash(msg, 'El fitxer no pot pesar més de ' + entMaxLabel() + '.', true);
+      if(ENT_BAD_EXT.test(f.name)) return flash(msg, 'Per seguretat no s’admeten fitxers executables ni de script.', true);
     }
     var id = newId(), path = null;
     btn.style.pointerEvents = 'none'; btn.style.opacity = '.6';
     try {
       if(f){
         path = tid + '/' + id + '/' + f.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-100);
-        flash(msg, 'Subiendo archivo…', false);
+        flash(msg, 'Pujant fitxer…', false);
         var up = await sb.storage.from('entregas').upload(path, f, { contentType: f.type || 'application/octet-stream', upsert: false });
         if(up.error){ console.error('upload:', up.error); return flash(msg, 'DEBUG subida: ' + (up.error.message || '') + ' | ' + (up.error.statusCode || ''), true); }
       }
@@ -1881,27 +1943,27 @@
       ['ent-name', 'ent-note'].forEach(function(x){ document.getElementById(x).value = ''; });
       fi.value = ''; document.getElementById('ent-final').checked = false;
       msg.style.display = 'none';
-      toast('Entrega enviada. El cliente ha sido avisado en el chat.', false);
+      toast('Lliurament enviat. S’ha avisat el client al xat.', false);
       await loadAll();
     } finally { btn.style.pointerEvents = ''; btn.style.opacity = ''; }
   }
   function approveDelivery(id){
     if(needSb() || guardBlocked()) return;
-    showConfirm('¿Aprobar esta entrega? Si es la entrega final, la tarea se dará por completada.', 'Aprobar', async function(){
+    showConfirm('Aprovar aquest lliurament? Si és el lliurament final, la tasca es donarà per completada.', 'Aprovar', async function(){
       var r = await sb.rpc('approve_delivery', { p_delivery: id });
       if(r.error) return fail(r.error);
-      toast('Entrega aprobada.', false);
+      toast('Lliurament aprovat.', false);
       await loadAll();
     });
   }
   function rejectDelivery(id, reason){
     reason = (reason || '').trim();
-    if(reason.length < 5) return toast('Explica qué hay que cambiar (mínimo 5 caracteres).', true);
+    if(reason.length < 5) return toast('Explica què cal canviar (mínim 5 caràcters).', true);
     if(needSb() || guardBlocked()) return;
-    showConfirm('Se pedirán cambios y el archivo de esta entrega se eliminará definitivamente. ¿Continuar?', 'Pedir cambios', async function(){
+    showConfirm('Es demanaran canvis i el fitxer d’aquest lliurament s’eliminarà definitivament. Continuar?', 'Demanar canvis', async function(){
       var r = await sb.rpc('reject_delivery', { p_delivery: id, p_reason: reason });
       if(r.error) return fail(r.error);
-      toast('Cambios solicitados. El archivo se elimina.', false);
+      toast('Canvis sol·licitats. El fitxer s’elimina.', false);
       await loadAll();
     });
   }
@@ -1937,12 +1999,12 @@
     var msg = document.getElementById('rev-msg');
     if(!currentUser || !currentEntregasTaskId || needSb() || guardBlocked()) return;
     var rating = Number(document.getElementById('rev-rating').value);
-    if(!(rating >= 1 && rating <= 5)) return flash(msg, 'Elige una puntuación.', true);
+    if(!(rating >= 1 && rating <= 5)) return flash(msg, 'Tria una puntuació.', true);
     var r = await sb.rpc('submit_review', { p_task: currentEntregasTaskId, p_rating: rating, p_comment: document.getElementById('rev-comment').value.trim() });
     if(r.error) return flash(msg, safeMsg(r.error), true);
     document.getElementById('rev-comment').value = '';
     msg.style.display = 'none';
-    toast('Valoración enviada. ¡Gracias!', false);
+    toast('Valoració enviada. Gràcies!', false);
     await loadAll();
   }
 
@@ -1955,10 +2017,10 @@
   };
   function renderContacto(){
     var items = [
-      { k: 'email', label: 'Correo electrónico', value: CONTACT.email, href: CONTACT.email ? 'mailto:' + CONTACT.email : '' },
-      { k: 'telefono', label: 'Teléfono', value: CONTACT.telefono, href: CONTACT.telefono ? 'tel:' + CONTACT.telefono.replace(/[^+\d]/g, '') : '' },
-      { k: 'horario', label: 'Horario de atención', value: CONTACT.horario, href: '' },
-      { k: 'direccion', label: 'Ubicación', value: CONTACT.direccion, href: '' }
+      { k: 'email', label: 'Correu electrònic', value: CONTACT.email, href: CONTACT.email ? 'mailto:' + CONTACT.email : '' },
+      { k: 'telefono', label: 'Telèfon', value: CONTACT.telefono, href: CONTACT.telefono ? 'tel:' + CONTACT.telefono.replace(/[^+\d]/g, '') : '' },
+      { k: 'horario', label: 'Horari d’atenció', value: CONTACT.horario, href: '' },
+      { k: 'direccion', label: 'Ubicació', value: CONTACT.direccion, href: '' }
     ].filter(function(i){ return i.value; });
     document.getElementById('contact-grid').innerHTML = items.map(function(i){
       return '<div class="contact-card"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#06122c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + CONTACT_ICONS[i.k] + '</svg></span>' +
@@ -1973,24 +2035,24 @@
   // (por ejemplo una Edge Function de Supabase) que consulte una API de IA. La clave de esa
   // API NUNCA debe ir en este archivo, porque es público.
   var BOT_FAQ = [
-    { keys: ['gracias'], answer: '¡De nada! Si tienes otra duda, aquí estoy.' },
-    { keys: ['entreg', 'hito', 'valorar', 'valoracion', 'archivo', 'descargar', 'aprobar'], answer: 'Cuando te aceptan, entra en «Mis tareas» → «Entregas» (o en el chat, botón «Entregas»). Quien realiza la tarea envía entregas con nota y archivo opcional; el cliente aprueba cada una o pide cambios (si pide cambios, el archivo se elimina). Si el cliente no responde en 7 días, se aprueba sola. Al aprobar la entrega final la tarea se completa y ambos podéis valoraros. Los archivos aprobados se pueden descargar cuando quieras.' },
-    { keys: ['olvid', 'recuper', 'restablec', 'no puedo entrar', 'no me deja entrar'], answer: 'En «Iniciar sesión» pulsa «¿Has olvidado tu contraseña?», escribe tu correo y te enviaremos un enlace para crear una nueva. Revisa también la carpeta de spam.' },
-    { keys: ['confirm', 'verific', 'activar mi cuenta'], answer: 'Al registrarte te enviamos un correo con un enlace: púlsalo para activar tu cuenta. Si no te llega, mira en spam o intenta iniciar sesión y pulsa «Reenviar correo de confirmación».' },
-    { keys: ['cuenta', 'registr', 'contraseña', 'perfil', 'foto'], answer: 'Para crear una cuenta pulsa «Iniciar sesión» y luego «¿No tienes cuenta? Crear una». En «Mi perfil» puedes cambiar tu nombre, descripción, foto, aptitudes y contraseña.' },
-    { keys: ['reportar', 'reporte', 'denunci', 'acoso', 'estafa'], answer: 'Para reportar a una persona abre su perfil y pulsa «Reportar usuario». Para reportar una conversación, abre el chat y pulsa «Reportar chat». Nuestro equipo revisará el reporte y podrá avisar, bloquear temporalmente o eliminar la cuenta.' },
-    { keys: ['persona', 'humano', 'soporte', 'contacto', 'telefono', 'email', 'correo', 'ayuda'], answer: 'Puedes hablar con nuestro equipo desde la página «Contacto» del menú: allí tienes el correo, el teléfono y el horario de atención.' },
-    { keys: ['eliminar', 'borrar'], answer: 'Solo quien creó la tarea puede eliminarla, desde «Mis tareas» → «Eliminar». Si necesitas que la eliminemos nosotros, escríbenos desde «Contacto».' },
-    { keys: ['pago', 'pagar', 'cobrar', 'dinero', 'comision', 'factura'], answer: 'Los pagos todavía no están disponibles en esta versión: las condiciones de cada tarea se acuerdan entre el cliente y quien la realiza. Cuando se active el pago protegido te lo contaremos aquí. Para dudas, escríbenos desde «Contacto».' },
-    { keys: ['aceptar', 'acepto', 'ver candidatos', 'mis candidatos'], answer: 'En «Mis tareas» pulsa «Ver candidatos» y después «Aceptar candidato». Al aceptar se abre un chat con esa persona y la tarea deja de ser pública.' },
-    { keys: ['presento', 'presentar', 'candidat', 'aplicar', 'postular', 'oferta'], answer: 'Abre la tarea con «Más información», pulsa «Presentarse a la oferta». El cliente verá tu candidatura y, si te acepta, la tarea aparecerá en «Mis tareas» → «Tareas pendientes».' },
-    { keys: ['creo una tarea', 'crear una tarea', 'crear tarea', 'publicar', 'publico', 'nueva tarea'], answer: 'Inicia sesión y pulsa «Crear tarea». Rellena el título, la categoría, la descripción y (sin presupuesto). La fecha límite es opcional y debe ser a partir de mañana.' },
-    { keys: ['chat', 'mensaje', 'conversar'], answer: 'El chat se abre cuando un cliente acepta a un candidato. Tú lo encuentras en «Mis tareas» → «Tareas pendientes» (si realizas la tarea) o con el botón «Abrir chat» (si eres el cliente).' },
-    { keys: ['buscar', 'filtrar', 'categoria', 'ordenar'], answer: 'En «Busca tareas» puedes usar el buscador de arriba, filtrar por categoría y ordenar por precio o por fecha.' }
+    { keys: ['gracies'], answer: 'De res! Si tens un altre dubte, aquí em tens.' },
+    { keys: ['lliura', 'hit', 'valorar', 'valoracio', 'arxiu', 'fitxer', 'descarreg', 'aprovar'], answer: 'Quan t’accepten, entra a «Les meves tasques» → «Lliuraments» (o al xat, botó «Lliuraments»). Qui realitza la tasca envia lliuraments amb una nota i un fitxer opcional; el client aprova cada un o demana canvis (si demana canvis, el fitxer s’elimina). Si el client no respon en 7 dies, s’aprova sol. En aprovar el lliurament final la tasca es completa i tots dos us podeu valorar. Els fitxers aprovats es poden descarregar quan vulguis.' },
+    { keys: ['oblid', 'recuper', 'restablir', 'no puc entrar', 'no em deixa entrar'], answer: 'A «Iniciar sessió» prem «Has oblidat la contrasenya?», escriu el teu correu i t’enviarem un enllaç per crear-ne una de nova. Revisa també la carpeta de correu brossa.' },
+    { keys: ['confirm', 'verific', 'activar el meu compte'], answer: 'En registrar-te t’enviem un correu amb un enllaç: prem-lo per activar el teu compte. Si no t’arriba, mira a la carpeta de correu brossa o intenta iniciar sessió i prem «Reenviar correu de confirmació».' },
+    { keys: ['compte', 'registr', 'contrasenya', 'perfil', 'foto'], answer: 'Per crear un compte prem «Iniciar sessió» i després «No tens compte? Crea’n un». A «El meu perfil» pots canviar el teu nom, descripció, foto, aptituds i contrasenya.' },
+    { keys: ['report', 'denunci', 'assetjament', 'estafa', 'frau'], answer: 'Per reportar una persona obre el seu perfil i prem «Reportar usuari». Per reportar una conversa, obre el xat i prem «Reportar xat». El nostre equip revisarà el report i podrà avisar, bloquejar temporalment o eliminar el compte.' },
+    { keys: ['persona', 'huma', 'suport', 'contacte', 'telefon', 'email', 'correu', 'ajuda'], answer: 'Pots parlar amb el nostre equip des de la pàgina «Contacte» del menú: allà tens el correu, el telèfon i l’horari d’atenció.' },
+    { keys: ['eliminar', 'esborrar'], answer: 'Només qui ha creat la tasca la pot eliminar, des de «Les meves tasques» → «Eliminar». Si necessites que l’eliminem nosaltres, escriu-nos des de «Contacte».' },
+    { keys: ['pagament', 'pagar', 'cobrar', 'diners', 'comissio', 'factura'], answer: 'Els pagaments encara no estan disponibles en aquesta versió: el preu de cada tasca s’acorda entre el client i qui la realitza. Quan s’activi el pagament protegit t’ho explicarem aquí. Per a dubtes, escriu-nos des de «Contacte».' },
+    { keys: ['acceptar', 'accepto', 'veure candidats', 'els meus candidats'], answer: 'A «Les meves tasques» prem «Veure candidats» i després «Acceptar candidat». En acceptar, s’obre un xat amb aquesta persona i la tasca deixa de ser pública.' },
+    { keys: ['em presento', 'presentar', 'candidat', 'aplicar', 'postular', 'oferta'], answer: 'Obre la tasca amb «Més informació», escriu la teva oferta (un nombre positiu) i prem «Presentar-se a l’oferta». El client veurà la teva candidatura i, si t’accepta, la tasca apareixerà a «Les meves tasques» → «Tasques pendents».' },
+    { keys: ['creo una tasca', 'crear una tasca', 'crear tasca', 'publicar', 'publico', 'nova tasca'], answer: 'Inicia sessió i prem «Crear tasca». Omple el títol, la categoria, la descripció i el pressupost (un nombre positiu). La data límit és opcional i ha de ser a partir de demà.' },
+    { keys: ['xat', 'chat', 'missatge', 'conversar'], answer: 'El xat s’obre quan un client accepta un candidat. Tu el trobes a «Les meves tasques» → «Tasques pendents» (si realitzes la tasca) o amb el botó «Obrir xat» (si ets el client).' },
+    { keys: ['cercar', 'buscar', 'filtrar', 'categoria', 'ordenar'], answer: 'A «Cerca tasques» pots fer servir el cercador de dalt, filtrar per categoria i ordenar per preu o per data.' }
   ];
-  var BOT_CHIPS = ['¿Cómo creo una tarea?', '¿Cómo me presento a una tarea?', '¿Cómo funcionan los pagos?', 'Hablar con una persona'];
-  var BOT_GREETING = '¡Hola! Soy el asistente de TaskFlow (versión inicial). Puedo orientarte sobre cómo crear tareas, presentarte como candidato, el chat y tu perfil. ¿En qué te ayudo?';
-  var BOT_FALLBACK = 'Todavía soy un asistente muy básico y no tengo la respuesta a eso. Escríbenos desde la página «Contacto» y te ayudaremos.';
+  var BOT_CHIPS = ['Com creo una tasca?', 'Com em presento a una tasca?', 'Com funcionen els pagaments?', 'Parlar amb una persona'];
+  var BOT_GREETING = 'Hola! Sóc l’assistent de TaskFlow (versió inicial). Et puc orientar sobre com crear tasques, presentar-te com a candidat, el xat i el teu perfil. En què et puc ajudar?';
+  var BOT_FALLBACK = 'Encara sóc un assistent molt bàsic i no tinc la resposta a això. Escriu-nos des de la pàgina «Contacte» i t’ajudarem.';
   var BOT_MSGS = [], BOT_BUSY = false, BOT_OPENED = false;
 
   async function botReply(text, history){
@@ -2031,7 +2093,7 @@
       ans = res[0];
     } catch(e){
       console.error(e);
-      ans = 'Ahora mismo no puedo responder. Inténtalo de nuevo en un momento o escríbenos desde «Contacto».';
+      ans = 'Ara mateix no puc respondre. Torna-ho a provar d’aquí a una estona o escriu-nos des de «Contacte».';
     }
     BOT_MSGS = BOT_MSGS.filter(function(m){ return !m.typing; });
     BOT_MSGS.push({ role: 'bot', text: ans });
@@ -2063,12 +2125,12 @@
   var REPORT_REASONS = ['Intento de estafa o fraude', 'Acoso, insultos o amenazas', 'Contenido inapropiado', 'Suplantación de identidad', 'Spam o publicidad', 'Otro motivo'];
   var reportTarget = null, currentReported = null;
   function fmtDateTime(iso){
-    return new Date(iso).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    return new Date(iso).toLocaleString('ca-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
   function blockedNow(){ return !!(currentUser && currentUser.blockedUntil && new Date(currentUser.blockedUntil) > new Date()); }
   function guardBlocked(){
     if(!blockedNow()) return false;
-    toast('Tu cuenta está suspendida hasta el ' + fmtDateTime(currentUser.blockedUntil) + '.', true);
+    toast('El teu compte està suspès fins al ' + fmtDateTime(currentUser.blockedUntil) + '.', true);
     return true;
   }
 
@@ -2079,13 +2141,13 @@
     b.onclick = function(e){ if(e) e.preventDefault(); openReport({ userId: userId, kind: 'usuario' }); };
   }
   function openReport(target){
-    if(!currentUser){ toast('Inicia sesión para reportar.', true); goToView('login'); return; }
+    if(!currentUser){ toast('Inicia sessió per reportar.', true); goToView('login'); return; }
     if(guardBlocked()) return;
     var acc = getAccount(target.userId);
     reportTarget = target;
-    document.getElementById('report-title').textContent = target.kind === 'chat' ? 'Reportar este chat' : 'Reportar usuario';
-    document.getElementById('report-sub').textContent = (target.kind === 'chat' ? 'Avisarás al equipo sobre la conversación con ' : 'Avisarás al equipo sobre ') + (acc ? acc.name : 'esta persona') + '. El reporte es confidencial.';
-    document.getElementById('report-reason').innerHTML = REPORT_REASONS.map(function(r){ return '<option>' + esc(r) + '</option>'; }).join('');
+    document.getElementById('report-title').textContent = target.kind === 'chat' ? 'Reportar aquest xat' : 'Reportar usuari';
+    document.getElementById('report-sub').textContent = (target.kind === 'chat' ? 'Avisaràs l’equip sobre la conversa amb ' : 'Avisaràs l’equip sobre ') + (acc ? acc.name : 'aquesta persona') + '. El report és confidencial.';
+    document.getElementById('report-reason').innerHTML = REPORT_REASONS.map(function(r){ return '<option value="' + esc(r) + '">' + esc(reasonName(r)) + '</option>'; }).join('');
     document.getElementById('report-details').value = '';
     document.getElementById('report-msg').style.display = 'none';
     document.getElementById('report-overlay').style.display = 'flex';
@@ -2096,16 +2158,16 @@
     var msg = document.getElementById('report-msg');
     var reason = document.getElementById('report-reason').value;
     var details = document.getElementById('report-details').value.trim();
-    if(reason === 'Otro motivo' && !details) return flash(msg, 'Cuéntanos qué ha pasado.', true);
+    if(reason === 'Otro motivo' && !details) return flash(msg, 'Explica’ns què ha passat.', true);
     var r = await sb.from('reports').insert({
       reporter: currentUser.id, reported: reportTarget.userId, kind: reportTarget.kind,
       task_id: reportTarget.taskId || null, reason: reason, details: details
     });
     if(r.error){
-      return flash(msg, r.error.code === '23505' ? 'Ya has enviado un reporte pendiente sobre esto.' : safeMsg(r.error), true);
+      return flash(msg, r.error.code === '23505' ? 'Ja has enviat un report pendent sobre això.' : safeMsg(r.error), true);
     }
     closeReport();
-    toast('Reporte enviado. Nuestro equipo lo revisará.', false);
+    toast('Report enviat. El nostre equip el revisarà.', false);
     loadAll();
   }
   async function ackWarning(id){
@@ -2118,15 +2180,15 @@
   function renderModeration(){
     var bb = document.getElementById('block-banner'), wb = document.getElementById('warn-banner');
     if(blockedNow()){
-      bb.innerHTML = '<b>Tu cuenta está suspendida</b> hasta el ' + esc(fmtDateTime(currentUser.blockedUntil)) +
-        (currentUser.blockedReason ? '. Motivo: ' + esc(currentUser.blockedReason) : '') +
-        '. Mientras tanto no puedes crear tareas, presentarte, escribir mensajes, hacer entregas ni editar tu perfil.';
+      bb.innerHTML = '<b>El teu compte està suspès</b> fins al ' + esc(fmtDateTime(currentUser.blockedUntil)) +
+        (currentUser.blockedReason ? '. Motiu: ' + esc(currentUser.blockedReason) : '') +
+        '. Mentrestant no pots crear tasques, presentar-te, escriure missatges, fer lliuraments ni editar el teu perfil.';
       bb.style.display = 'block';
     } else { bb.style.display = 'none'; }
     var unread = currentUser ? SANCTIONS.filter(function(x){ return x.kind === 'aviso' && x.user_id === currentUser.id && !x.read_at; }) : [];
     if(unread.length){
-      wb.innerHTML = '<b>Aviso del equipo' + (unread.length > 1 ? ' (' + unread.length + ' pendientes)' : '') + ':</b> ' + esc(unread[0].message) +
-        ' <a id="warn-ok" style="margin-left:10px;font-weight:700;text-decoration:underline;cursor:pointer;">Entendido</a>';
+      wb.innerHTML = '<b>Avís de l’equip' + (unread.length > 1 ? ' (' + unread.length + ' pendents)' : '') + ':</b> ' + esc(unread[0].message) +
+        ' <a id="warn-ok" style="margin-left:10px;font-weight:700;text-decoration:underline;cursor:pointer;">Entesos</a>';
       wb.style.display = 'block';
       document.getElementById('warn-ok').addEventListener('click', function(e){ e.preventDefault(); ackWarning(unread[0].id); });
     } else { wb.style.display = 'none'; }
@@ -2165,40 +2227,40 @@
     box.innerHTML = groups.length ? groups.map(function(g){
       var warns = SANCTIONS.filter(function(x){ return x.kind === 'aviso' && g.userId && x.user_id === g.userId; }).length;
       var bu = userBlockedUntil(g.acc);
-      var meta = g.reports.length + (g.reports.length === 1 ? ' reporte' : ' reportes') + ' · último: ' + fmtDateTime(g.last) +
-        ' · ' + warns + (warns === 1 ? ' aviso' : ' avisos') + (bu ? ' · bloqueada hasta ' + fmtDateTime(bu) : '') + (g.acc ? '' : ' · cuenta eliminada');
+      var meta = g.reports.length + (g.reports.length === 1 ? ' report' : ' reports') + ' · últim: ' + fmtDateTime(g.last) +
+        ' · ' + warns + (warns === 1 ? ' avís' : ' avisos') + (bu ? ' · bloquejat fins a ' + fmtDateTime(bu) : '') + (g.acc ? '' : ' · compte eliminat');
       return '<div class="done-item"><div class="done-main"><b>' + esc(g.name) + '</b><span class="cand-meta">' + esc(meta) + '</span></div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">' +
-        (g.pending ? '<span class="rep-pill">' + g.pending + (g.pending === 1 ? ' pendiente' : ' pendientes') + '</span>' : '<span class="rep-pill ok">Sin pendientes</span>') +
-        '<div class="mis-actions" style="border:none;margin:0;padding:0;"><a data-rep-open="' + esc(g.key) + '">Ver reportes y medidas</a></div></div></div>';
-    }).join('') : '<p style="color:var(--text-dim);">No hay personas con reportes en esta lista.</p>';
+        (g.pending ? '<span class="rep-pill">' + g.pending + (g.pending === 1 ? ' pendent' : ' pendents') + '</span>' : '<span class="rep-pill ok">Sense pendents</span>') +
+        '<div class="mis-actions" style="border:none;margin:0;padding:0;"><a data-rep-open="' + esc(g.key) + '">Veure reports i mesures</a></div></div></div>';
+    }).join('') : '<p style="color:var(--text-dim);">No hi ha persones amb reports en aquesta llista.</p>';
     box.querySelectorAll('[data-rep-open]').forEach(function(el){
       el.addEventListener('click', function(e){ e.preventDefault(); currentReported = el.dataset.repOpen; goToView('reportado'); });
     });
   }
   function reportRowHTML(r){
     var rp = r.reporter ? getAccount(r.reporter) : null;
-    var who = rp ? rp.name : ((r.reporter_name || 'cuenta eliminada'));
-    var pill = r.status === 'pendiente' ? '<span class="rep-pill">Pendiente</span>' : (r.status === 'resuelto' ? '<span class="rep-pill ok">Resuelto</span>' : '<span class="rep-pill off">Descartado</span>');
+    var who = rp ? rp.name : ((r.reporter_name || 'compte eliminat'));
+    var pill = r.status === 'pendiente' ? '<span class="rep-pill">Pendent</span>' : (r.status === 'resuelto' ? '<span class="rep-pill ok">Resolt</span>' : '<span class="rep-pill off">Descartat</span>');
     var actions = '';
     if(r.kind === 'chat'){
-      actions += (r.task_id && TASK_STATUS[r.task_id]) ? '<a data-rd-chat="' + r.task_id + '">Ver chat</a>' : '<span class="muted-note">Chat no disponible</span>';
+      actions += (r.task_id && TASK_STATUS[r.task_id]) ? '<a data-rd-chat="' + r.task_id + '">Veure xat</a>' : '<span class="muted-note">Xat no disponible</span>';
     }
     if(r.status === 'pendiente'){
-      actions += '<a data-rd-id="' + r.id + '" data-rd-status="resuelto">Resuelto</a><a data-rd-id="' + r.id + '" data-rd-status="descartado">Descartar</a>';
+      actions += '<a data-rd-id="' + r.id + '" data-rd-status="resuelto">Resolt</a><a data-rd-id="' + r.id + '" data-rd-status="descartado">Descartar</a>';
     } else {
-      actions += '<a data-rd-id="' + r.id + '" data-rd-status="pendiente">Reabrir</a>';
+      actions += '<a data-rd-id="' + r.id + '" data-rd-status="pendiente">Reobrir</a>';
     }
-    return '<div class="done-item"><div class="done-main"><b>' + esc(r.reason) + '</b>' +
-      '<span class="cand-meta">' + (r.kind === 'chat' ? 'Reporte de chat' : 'Reporte de usuario') + ' · Por: ' + esc(who) + ' · ' + esc(fmtDateTime(r.created_at)) + '</span>' +
+    return '<div class="done-item"><div class="done-main"><b>' + esc(reasonName(r.reason)) + '</b>' +
+      '<span class="cand-meta">' + (r.kind === 'chat' ? 'Report de xat' : 'Report d’usuari') + ' · Per: ' + esc(who) + ' · ' + esc(fmtDateTime(r.created_at)) + '</span>' +
       (r.details ? '<p>“' + esc(r.details) + '”</p>' : '') + '</div>' +
       '<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">' + pill +
       '<div class="mis-actions" style="border:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end;">' + actions + '</div></div></div>';
   }
   function sanctionRowHTML(x){
-    var label = { aviso: 'Aviso', bloqueo: 'Bloqueo temporal', desbloqueo: 'Bloqueo retirado', eliminacion: 'Cuenta eliminada' }[x.kind] || x.kind;
+    var label = { aviso: 'Avís', bloqueo: 'Bloqueig temporal', desbloqueo: 'Bloqueig retirat', eliminacion: 'Compte eliminat' }[x.kind] || x.kind;
     return '<div class="done-item"><div class="done-main"><b>' + esc(label) + '</b>' +
-      '<span class="cand-meta">' + esc(fmtDateTime(x.created_at)) + (x.blocked_until ? ' · hasta el ' + esc(fmtDateTime(x.blocked_until)) : '') + (x.kind === 'aviso' ? (x.read_at ? ' · leído' : ' · sin leer') : '') + '</span>' +
+      '<span class="cand-meta">' + esc(fmtDateTime(x.created_at)) + (x.blocked_until ? ' · fins al ' + esc(fmtDateTime(x.blocked_until)) : '') + (x.kind === 'aviso' ? (x.read_at ? ' · llegit' : ' · sense llegir') : '') + '</span>' +
       (x.message ? '<p>' + esc(x.message) + '</p>' : '') + '</div></div>';
   }
   function renderReportado(){
@@ -2209,9 +2271,9 @@
     var av = document.getElementById('rd-avatar');
     if(acc){ setAvatar(av, acc); } else { av.style.backgroundImage = ''; av.textContent = '✕'; }
     document.getElementById('rd-name').textContent = g.name;
-    document.getElementById('rd-meta').textContent = acc ? (ratingOf(acc) + ' · ' + acc.memberSince) : 'Cuenta eliminada';
+    document.getElementById('rd-meta').textContent = acc ? (ratingOf(acc) + ' · ' + acc.memberSince) : 'Compte eliminat';
     var st = document.getElementById('rd-status');
-    st.textContent = !acc ? 'Esta cuenta ya no existe.' : (bu ? 'Cuenta bloqueada hasta el ' + fmtDateTime(bu) + (acc.blockedReason ? ' · Motivo: ' + acc.blockedReason : '') : 'Cuenta activa.');
+    st.textContent = !acc ? 'Aquest compte ja no existeix.' : (bu ? 'Compte bloquejat fins al ' + fmtDateTime(bu) + (acc.blockedReason ? ' · Motiu: ' + acc.blockedReason : '') : 'Compte actiu.');
     st.style.color = (!acc || bu) ? '#a2431a' : 'var(--navy)';
     document.getElementById('rd-actions').style.display = acc ? 'flex' : 'none';
     document.getElementById('rd-unblock').style.display = bu ? 'inline' : 'none';
@@ -2224,7 +2286,7 @@
       el.addEventListener('click', function(e){ e.preventDefault(); adminRpc('admin_resolve_report', { p_report: el.dataset.rdId, p_status: el.dataset.rdStatus }); });
     });
     var hist = SANCTIONS.filter(function(x){ return (g.userId && x.user_id === g.userId) || (!x.user_id && x.user_name === g.name); });
-    document.getElementById('rd-sanctions').innerHTML = hist.length ? hist.map(sanctionRowHTML).join('') : '<p style="color:var(--text-dim);">Todavía no se ha aplicado ninguna medida.</p>';
+    document.getElementById('rd-sanctions').innerHTML = hist.length ? hist.map(sanctionRowHTML).join('') : '<p style="color:var(--text-dim);">Encara no s’ha aplicat cap mesura.</p>';
   }
   async function adminRpc(name, args, okMsg){
     if(needSb()) return false;
@@ -2243,8 +2305,8 @@
     var g = currentGroup(), msg = document.getElementById('rd-msg');
     if(!g || !g.userId) return;
     var t = document.getElementById('rd-warn-text').value.trim();
-    if(t.length < 5) return flash(msg, 'Escribe el aviso (mínimo 5 caracteres).', true);
-    if(await adminRpc('admin_warn_user', { p_user: g.userId, p_message: t }, 'Aviso enviado.')){
+    if(t.length < 5) return flash(msg, 'Escriu l’avís (mínim 5 caràcters).', true);
+    if(await adminRpc('admin_warn_user', { p_user: g.userId, p_message: t }, 'Avís enviat.')){
       document.getElementById('rd-warn-text').value = '';
       msg.style.display = 'none';
     }
@@ -2253,8 +2315,8 @@
     e.preventDefault();
     var g = currentGroup(), msg = document.getElementById('rd-msg');
     if(!g || !g.userId) return;
-    if(reasonValue().length < 5) return flash(msg, 'Escribe el motivo del bloqueo (mínimo 5 caracteres).', true);
-    if(await adminRpc('admin_block_user', { p_user: g.userId, p_hours: Number(document.getElementById('rd-block-hours').value), p_reason: reasonValue() }, 'Cuenta bloqueada.')){
+    if(reasonValue().length < 5) return flash(msg, 'Escriu el motiu del bloqueig (mínim 5 caràcters).', true);
+    if(await adminRpc('admin_block_user', { p_user: g.userId, p_hours: Number(document.getElementById('rd-block-hours').value), p_reason: reasonValue() }, 'Compte bloquejat.')){
       document.getElementById('rd-reason').value = '';
       msg.style.display = 'none';
     }
@@ -2262,15 +2324,15 @@
   document.getElementById('rd-unblock').addEventListener('click', function(e){
     e.preventDefault();
     var g = currentGroup();
-    if(g && g.userId) adminRpc('admin_block_user', { p_user: g.userId, p_hours: 0, p_reason: '' }, 'Bloqueo retirado.');
+    if(g && g.userId) adminRpc('admin_block_user', { p_user: g.userId, p_hours: 0, p_reason: '' }, 'Bloqueig retirat.');
   });
   document.getElementById('rd-delete').addEventListener('click', function(e){
     e.preventDefault();
     var g = currentGroup(), msg = document.getElementById('rd-msg');
     if(!g || !g.userId) return;
-    if(reasonValue().length < 5) return flash(msg, 'Escribe el motivo de la eliminación (mínimo 5 caracteres).', true);
-    showConfirm('¿Eliminar definitivamente la cuenta de ' + g.name + '? Se borrarán también sus tareas, candidaturas y mensajes. Esta acción no se puede deshacer.', 'Eliminar cuenta', async function(){
-      if(await adminRpc('admin_delete_user', { p_user: g.userId, p_reason: reasonValue() }, 'Cuenta eliminada.')){
+    if(reasonValue().length < 5) return flash(msg, 'Escriu el motiu de l’eliminació (mínim 5 caràcters).', true);
+    showConfirm('Eliminar definitivament el compte de ' + g.name + '? S’esborraran també les seves tasques, candidatures i missatges. Aquesta acció no es pot desfer.', 'Eliminar compte', async function(){
+      if(await adminRpc('admin_delete_user', { p_user: g.userId, p_reason: reasonValue() }, 'Compte eliminat.')){
         document.getElementById('rd-reason').value = '';
         goToView('reportes');
       }
@@ -2308,16 +2370,16 @@
   function authRedirectUrl(){ return window.location.origin + window.location.pathname; }
   function authError(e){
     var m = ((e && e.message) || '') + ' ' + ((e && e.code) || '');
-    if(/already registered|user_already_exists/i.test(m)) return 'Ya existe una cuenta con ese correo.';
-    if(/weak_password|should be at least|at least \d+ char/i.test(m)) return 'La contraseña es demasiado débil (mínimo 8 caracteres).';
-    if(/invalid login credentials|invalid_credentials/i.test(m)) return 'Correo o contraseña incorrectos.';
-    if(/not confirmed|email_not_confirmed/i.test(m)) return 'Aún no has confirmado tu correo.';
-    if(/rate limit|over_email_send_rate_limit|over_request_rate_limit|too many/i.test(m)) return 'Has hecho demasiados intentos seguidos. Espera unos minutos e inténtalo de nuevo.';
-    if(/same_password|different from the old/i.test(m)) return 'La nueva contraseña debe ser distinta de la actual.';
-    if(/session missing|session_not_found|jwt expired|otp_expired|expired/i.test(m)) return 'El enlace ha caducado o ya se ha usado. Solicita uno nuevo.';
-    if(/email_address_invalid|invalid.*email|email.*invalid/i.test(m)) return 'El correo no es válido.';
-    if(/error sending|smtp|email_provider/i.test(m)) return 'No se pudo enviar el correo ahora mismo. Inténtalo más tarde.';
-    return (e && e.message) || 'Algo ha fallado. Inténtalo de nuevo.';
+    if(/already registered|user_already_exists/i.test(m)) return 'Ja existeix un compte amb aquest correu.';
+    if(/weak_password|should be at least|at least \d+ char/i.test(m)) return 'La contrasenya és massa feble (mínim 8 caràcters).';
+    if(/invalid login credentials|invalid_credentials/i.test(m)) return 'Correu o contrasenya incorrectes.';
+    if(/not confirmed|email_not_confirmed/i.test(m)) return 'Encara no has confirmat el correu.';
+    if(/rate limit|over_email_send_rate_limit|over_request_rate_limit|too many/i.test(m)) return 'Has fet massa intents seguits. Espera uns minuts i torna-ho a provar.';
+    if(/same_password|different from the old/i.test(m)) return 'La nova contrasenya ha de ser diferent de l’actual.';
+    if(/session missing|session_not_found|jwt expired|otp_expired|expired/i.test(m)) return 'L’enllaç ha caducat o ja s’ha fet servir. Sol·licita’n un de nou.';
+    if(/email_address_invalid|invalid.*email|email.*invalid/i.test(m)) return 'El correu no és vàlid.';
+    if(/error sending|smtp|email_provider/i.test(m)) return 'No s’ha pogut enviar el correu ara mateix. Torna-ho a provar més tard.';
+    return (e && e.message) || 'Alguna cosa ha fallat. Torna-ho a provar.';
   }
   function cooldown(btn, seconds, label){
     if(btn._cool) return;
@@ -2334,17 +2396,17 @@
     }, 1000);
   }
   function showPending(email){
-    document.getElementById('pending-text').textContent = 'Hemos enviado un correo a ' + email + '. Pulsa el enlace que contiene para activar tu cuenta; después podrás usar la web.';
+    document.getElementById('pending-text').textContent = 'Hem enviat un correu a ' + email + '. Prem l’enllaç que conté per activar el teu compte; després podràs fer servir el web.';
     document.getElementById('pending-msg').style.display = 'none';
     showAuthForm('pending');
-    cooldown(document.getElementById('pending-resend'), 60, 'Reenviar correo');
+    cooldown(document.getElementById('pending-resend'), 60, 'Reenviar correu');
   }
   async function resendConfirmation(btn, msgEl){
     if(needSb() || !pendingEmail || btn._cool) return;
     var label = btn.textContent;
     var r = await sb.auth.resend({ type: 'signup', email: pendingEmail, options: { emailRedirectTo: authRedirectUrl() } });
     if(r.error) return flash(msgEl, authError(r.error), true);
-    flash(msgEl, 'Te hemos reenviado el correo de confirmación.', false);
+    flash(msgEl, 'T’hem reenviat el correu de confirmació.', false);
     cooldown(btn, 60, label);
   }
   function handleAuthUrl(){
@@ -2352,13 +2414,13 @@
     if(AUTH_URL.error){
       recoveryMode = false;
       goToView('login');
-      document.getElementById('login-note').textContent = 'El enlace ha caducado o ya se ha usado. Si no puedes entrar, usa «¿Has olvidado tu contraseña?» o inicia sesión para reenviar el correo de confirmación.';
-      toast('El enlace ha caducado o no es válido.', true);
+      document.getElementById('login-note').textContent = 'L’enllaç ha caducat o ja s’ha fet servir. Si no pots entrar, fes servir «Has oblidat la contrasenya?» o inicia sessió per reenviar el correu de confirmació.';
+      toast('L’enllaç ha caducat o no és vàlid.', true);
     } else if(recoveryMode){
       if(currentUser){ goToView('login'); }
-      else { recoveryMode = false; toast('El enlace no es válido o ha caducado. Solicita uno nuevo.', true); }
+      else { recoveryMode = false; toast('L’enllaç no és vàlid o ha caducat. Sol·licita’n un de nou.', true); }
     } else if(AUTH_URL.type === 'signup' || AUTH_URL.type === 'email_change'){
-      if(currentUser) toast('¡Correo confirmado! Tu cuenta ya está activa.', false);
+      if(currentUser) toast('Correu confirmat! El teu compte ja està actiu.', false);
     }
     if(hadParams && window.history && window.history.replaceState){ window.history.replaceState(null, '', window.location.pathname); }
   }
@@ -2378,8 +2440,8 @@
     if(needSb() || btn._cool) return;
     var r = await sb.auth.resetPasswordForEmail(document.getElementById('forgot-email').value.trim().toLowerCase(), { redirectTo: authRedirectUrl() });
     if(r.error) return flash(msg, authError(r.error), true);
-    flash(msg, 'Si existe una cuenta con ese correo, te hemos enviado un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.', false);
-    cooldown(btn, 60, 'Enviar enlace');
+    flash(msg, 'Si existeix un compte amb aquest correu, t’hem enviat un enllaç per crear una contrasenya nova. Revisa també la carpeta de correu brossa.', false);
+    cooldown(btn, 60, 'Enviar enllaç');
   });
   document.getElementById('reset-form').addEventListener('submit', async function(e){
     e.preventDefault();
@@ -2387,12 +2449,12 @@
     var form = this, err = document.getElementById('reset-error');
     function bad(m){ flash(err, m, true); }
     var p1 = document.getElementById('reset-pass').value, p2 = document.getElementById('reset-pass2').value;
-    if(p1.length < 8) return bad('La contraseña debe tener al menos 8 caracteres.');
-    if(p1 !== p2) return bad('Las contraseñas no coinciden.');
+    if(p1.length < 8) return bad('La contrasenya ha de tenir almenys 8 caràcters.');
+    if(p1 !== p2) return bad('Les contrasenyes no coincideixen.');
     var r = await sb.auth.updateUser({ password: p1 });
     if(r.error){
       var m = authError(r.error);
-      if(/caducado/.test(m)){
+      if(/caducat/.test(m)){
         recoveryMode = false; showAuthForm('forgot');
         return flash(document.getElementById('forgot-msg'), m, true);
       }
@@ -2401,7 +2463,7 @@
     recoveryMode = false;
     form.reset();
     err.style.display = 'none';
-    toast('Contraseña actualizada. Ya has iniciado sesión.', false);
+    toast('Contrasenya actualitzada. Ja has iniciat sessió.', false);
     goToView('home');
   });
 
@@ -2419,14 +2481,14 @@
   }
   function safeMsg(e){
     var m = (e && e.message) ? String(e.message) : '';
-    if(/failed to fetch|networkerror|load failed/i.test(m)) return 'Sin conexión con el servidor. Revisa tu conexión e inténtalo de nuevo.';
-    if(!m || m.length > 200 || /violates|duplicate key|permission denied|does not exist|constraint|syntax|jwt|pgrst|schema|relation "|column "|function public\.|row-level/i.test(m)) return 'Algo ha fallado. Inténtalo de nuevo.';
+    if(/failed to fetch|networkerror|load failed/i.test(m)) return 'Sense connexió amb el servidor. Revisa la teva connexió i torna-ho a provar.';
+    if(!m || m.length > 200 || /violates|duplicate key|permission denied|does not exist|constraint|syntax|jwt|pgrst|schema|relation "|column "|function public\.|row-level/i.test(m)) return 'Alguna cosa ha fallat. Torna-ho a provar.';
     return m;
   }
   function fail(e){ console.error(e); toast(safeMsg(e), true); }
-  function needSb(){ if(sb) return false; toast('Falta conectar Supabase: edita SUPABASE_URL y SUPABASE_KEY en el archivo.', true); return true; }
+  function needSb(){ if(sb) return false; toast('Falta connectar Supabase: edita SUPABASE_URL i SUPABASE_KEY a l’arxiu.', true); return true; }
   function fmtDate(iso){ var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
-  function fmtTime(iso){ return new Date(iso).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}); }
+  function fmtTime(iso){ return new Date(iso).toLocaleTimeString('ca-ES', {hour:'2-digit', minute:'2-digit'}); }
 
   function saveProfile(patch){
     if(!currentUser || !sb) return;
@@ -2468,13 +2530,13 @@
     PROFILES = {};
     profs.forEach(function(p){
       PROFILES[p.id] = { id: p.id, name: p.name, bio: p.bio, skills: p.skills || [], avatar: p.avatar || '', blockedUntil: (BLK[p.id] && BLK[p.id].blocked_until) || null, blockedReason: (BLK[p.id] && BLK[p.id].blocked_reason) || '',
-        memberSince: 'En TaskFlow desde ' + new Date(p.created_at).getFullYear(), completed: [] };
+        memberSince: 'A TaskFlow des de ' + new Date(p.created_at).getFullYear(), completed: [] };
     });
     jobs.forEach(function(j){
-      if(PROFILES[j.user_id]) PROFILES[j.user_id].completed.push({ title: j.title, client: j.client_name, rating: Number(j.rating), comment: j.comment, date: fmtDate(j.done_on) });
+      if(PROFILES[j.user_id]) PROFILES[j.user_id].completed.push({ title: j.title, client: j.client_name, rating: Number(j.rating), comment: j.comment, date: fmtDate(j.done_on), price: j.price });
     });
     REVIEWS.forEach(function(v){
-      if(PROFILES[v.target]) PROFILES[v.target].completed.push({ title: v.task_title || 'Tarea', client: v.author_name || 'Cuenta eliminada', rating: Number(v.rating), comment: v.comment || '', date: fmtDate(v.created_at), role: v.target_role });
+      if(PROFILES[v.target]) PROFILES[v.target].completed.push({ title: v.task_title || 'Tasca', client: v.author_name || 'Compte eliminat', rating: Number(v.rating), comment: v.comment || '', date: fmtDate(v.created_at), price: v.price || '', role: v.target_role });
     });
     if(currentUser && PROFILES[currentUser.id]){
       PROFILES[currentUser.id].email = currentUser.email;
@@ -2483,17 +2545,17 @@
 
     TASKS = tasks.map(function(t){
       return { id: t.id, tag: t.tag, title: t.title, cardDesc: t.card_desc, desc: String(t.description).split(/\n\n+/),
-        date: t.deadline ? fmtDate(t.deadline) : 'Sin fecha límite', owner: t.owner };
+        price: t.price, date: t.deadline ? fmtDate(t.deadline) : 'Sense data límit', owner: t.owner };
     });
     CANDIDATES = {}; TASK_STATUS = {}; CHATS = {};
     apps.forEach(function(a){
       var p = PROFILES[a.user_id];
       if(!p) return;
-      (CANDIDATES[a.task_id] = CANDIDATES[a.task_id] || []).push({ userId: a.user_id, name: p.name, rating: ratingOf(p), message: a.message });
+      (CANDIDATES[a.task_id] = CANDIDATES[a.task_id] || []).push({ userId: a.user_id, name: p.name, rating: ratingOf(p), price: a.price, message: a.message });
     });
     tasks.forEach(function(t){
       var w = t.assigned_to && PROFILES[t.assigned_to];
-      if(w) TASK_STATUS[t.id] = { status: 'asignada', assignedTo: w.name, assignedUserId: t.assigned_to, completed: !!t.completed_at, completedAt: t.completed_at || null };
+      if(w) TASK_STATUS[t.id] = { status: 'asignada', assignedTo: w.name, assignedUserId: t.assigned_to, agreedPrice: t.agreed_price || t.price, completed: !!t.completed_at, completedAt: t.completed_at || null };
     });
     msgs.forEach(function(m){
       (CHATS[m.task_id] = CHATS[m.task_id] || []).push({ system: m.system, from: m.sender, text: m.body, time: fmtTime(m.created_at) });
@@ -2532,7 +2594,7 @@
       if(okLoad && !PROFILES[session.user.id]){
         await sb.auth.signOut();
         currentUser = null; isAdmin = false;
-        toast('Tu cuenta ya no existe o ha sido eliminada.', true);
+        toast('El teu compte ja no existeix o ha estat eliminat.', true);
         await loadAll();
         return;
       }
